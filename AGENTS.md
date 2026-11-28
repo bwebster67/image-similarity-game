@@ -1,0 +1,41 @@
+# AGENTS.md — Matchbox repository instructions
+
+## Project context
+
+Matchbox is a local-first image-pairing puzzle. The player creates a perfect matching to maximize total object similarity; SPoSE-66 is the provisional real-data metric. The initial goal is validating fun, not shipping a large platform. This is a working name, not a cleared trademark.
+
+Read `SPEC.md` for product rules, `ARCHITECTURE.md` for technical contracts, and `PLAN.md` for milestone order and completion gates. These are review drafts until the owner ratifies the provisional decisions; do not treat future features as authorized work. If instructions conflict or a consequential product/rights decision is unresolved, flag it and proceed only with independent, reversible fixture work. Record approved changes in docs/decisions.md and update affected specifications.
+
+## Workflow
+
+- Work on the requested milestone only. Inspect existing files and tests first; preserve unrelated changes. Prefer the smallest complete, testable change over scaffolding for hypothetical features.
+- Implement vertical slices and tests together. Do not download data, deploy, purchase services, change licenses, or commit/push unless authorized. Never claim tests passed if not run.
+- At the end, report changes, verification commands and actual results, limitations, and what remains. Stop for owner review before starting the next milestone. Update README and relevant docs when contracts/commands change.
+
+## Architecture constraints
+
+- React + strict TypeScript + Vite, CSS Modules/Grid; native buttons. Use a pure reducer for game transitions. No global state library, backend, DB, accounts, cloud SDK, paid inference or routing framework for MVP without explicit approval.
+- Domain code has no UI/browser/I/O/time/random dependencies. Components render state and dispatch intent. Static puzzle access and localStorage access go through narrow repositories; validate external inputs. Inject clocks and randomness at boundaries where needed.
+- Python is offline only: NumPy, NetworkX, Pillow and small CLI. Use integer weights and maintained matching solver; do not reimplement Blossom. Browser gets versioned, minimal puzzle data; no embedding or full catalog matrix at runtime.
+- Keep JSON Schema contracts, TS types and Python export consistent. Use canonical unordered pairs and stable concept IDs. Version dataset, metric, scoring, puzzle revision, schema and generator separately. Never silently reinterpret an existing puzzle or result.
+
+## Gameplay correctness
+
+- Every object occurs in exactly one pair on submission; no self-pairs, duplicates, unknown IDs or incomplete submissions. Reject invalid state/data rather than fabricating results.
+- Use SPEC §3.2 for exact score arithmetic, fixed-point integers, chance baseline, floor-to-tenths and perfect equality. Check safe integer bounds. Never clamp a player score above the verified optimum; treat it as corruption. Tied optimal solutions all score 100.0.
+- Verify solver against independent enumeration for small boards and 12-card exports. Include greedy-trap, tie and degenerate fixtures; reproducible generation with seed/config/input hashes and pinned dependencies. Don't edit weights to force a desired answer.
+- Default blind play until submit; one recorded first result, editable draft, unranked replay cannot overwrite completion. Keep UI and accessible state consistent. Static answers are inspectable; no fake anti-cheat.
+
+## Data and release safety
+
+- Never use or distribute original academically restricted THINGS photos in the game without specific permission. Prefer exact THINGSplus CC0 alternative archive, with asset-level review and provenance. CC0 does not remove third-party rights.
+- SPoSE embedding, mappings, metadata and derived weights have separate rights. Do not assume open access, paper/code license or noncommercial purpose grants permission. If unknown, stop public export; local use also requires applicable permission. Do not bypass access restrictions or copy lab/participant data.
+- Keep `data/raw`, `data/work`, private evidence and `public/generated` ignored. Fixtures must be self-authored or clearly redistributable. Use explicit public allowlist and clean build staging; remember Vite includes files under `public` even if gitignored. Never publish local builds blindly.
+- Maintain source URLs, licenses/evidence, checksums, transformations, credits, review statuses. Public release must fail on unknown/rejected/local-only artifacts, missing assets, unresolved derivative rights or no owner approval. Never add telemetry or research collection by default.
+
+## Testing and code quality
+
+- Use readable descriptive names, focused modules, no `any`/unchecked casts to bypass validation, no mutable global state. Comment rationale for non-obvious math and boundaries, not obvious syntax. Keep dependency lockfiles updated; justify new dependencies.
+- Run applicable `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, `npm run build`, and `python -m pytest pipeline/tests`. Commands are established in milestone 0; document prerequisites and actual invocation. Fixture CI must not need credentials or licensed data.
+- Test pure domain/reducer/score, cross-language golden vectors, Python import/solver/generator/export, and browser pairing/reload/replay/errors. Test mobile 320px and desktop, keyboard, focus, status announcements, zoom and non-color state cues. Avoid drag-only interactions and hover-only controls.
+- New behavior requires regression tests; use deterministic fixtures, not random/flaky tests or live network. For failures, investigate and report; never skip silently or weaken assertions to pass. Validate actual production build and relevant license checks before declaring a release ready.
