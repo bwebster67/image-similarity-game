@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approvalSha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "assetSha256s": {
+      "items": {
+        "pattern": "^[a-f0-9]{64}$",
+        "type": "string"
+      },
+      "maxItems": 360,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "batchId": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "candidateIds": {
+      "items": {
+        "pattern": "^[a-f0-9]{64}$",
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "changes": {
+      "items": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "config": {
+      "additionalProperties": false,
+      "properties": {
+        "boardSize": {
+          "enum": [
+            8,
+            12
+          ]
+        },
+        "countPerStrategy": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "neighborhoodSize": {
+          "maximum": 128,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "reviewCount": {
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "seed": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "seed",
+        "countPerStrategy",
+        "boardSize",
+        "neighborhoodSize",
+        "reviewCount"
+      ],
+      "type": "object"
+    },
+    "configSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "credits": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "allowDerivatives": {
+            "type": "boolean"
+          },
+          "allowLocalUse": {
+            "type": "boolean"
+          },
+          "allowRedistribution": {
+            "type": "boolean"
+          },
+          "artifact": {
+            "enum": [
+              "images",
+              "embedding",
+              "mapping",
+              "dimensionLabels",
+              "derivedWeights"
+            ]
+          },
+          "attribution": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "license": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "rightsId": {
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "approved",
+              "local-only",
+              "unknown",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "artifact",
+          "rightsId",
+          "license",
+          "source",
+          "attribution",
+          "status",
+          "allowLocalUse",
+          "allowRedistribution",
+          "allowDerivatives"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    },
+    "datasetVersion": {
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "generatorVersion": {
+      "const": "candidate-v1"
+    },
+    "metricVersion": {
+      "pattern": "^dot-[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "ownerPublicReleaseApproved": {
+      "type": "boolean"
+    },
+    "puzzleHashes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "puzzleId": {
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "puzzleId",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array"
+    },
+    "releaseProfile": {
+      "enum": [
+        "local",
+        "public"
+      ]
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceCatalogSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "tools": {
+      "additionalProperties": false,
+      "properties": {
+        "Pillow": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "networkx": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "numpy": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "python": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "python",
+        "numpy",
+        "networkx",
+        "Pillow"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sourceCatalogSha256",
+    "batchId",
+    "metricVersion",
+    "datasetVersion",
+    "generatorVersion",
+    "config",
+    "candidateIds",
+    "puzzleHashes",
+    "assetSha256s",
+    "releaseProfile",
+    "ownerPublicReleaseApproved",
+    "approvalSha256",
+    "credits",
+    "changes",
+    "tools",
+    "configSha256"
+  ],
+  "type": "object"
+}

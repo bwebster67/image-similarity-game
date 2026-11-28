@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Fixture and demo hashes identify exact bytes across platforms.
+public/demo/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/fixtures/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "maximum": 50000000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "conceptId": {
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+            "type": "string"
+          },
+          "height": {
+            "maximum": 512,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "imagePath": {
+            "pattern": "^assets/[a-f0-9]{64}\\.webp$",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "rightsId": {
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "width": {
+            "maximum": 512,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "conceptId",
+          "label",
+          "imagePath",
+          "sha256",
+          "bytes",
+          "width",
+          "height",
+          "rightsId"
+        ],
+        "type": "object"
+      },
+      "maxItems": 360,
+      "minItems": 4,
+      "type": "array"
+    },
+    "bundleId": {
+      "pattern": "^bundle-[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 2
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "bundleId",
+    "assets"
+  ],
+  "type": "object"
+}

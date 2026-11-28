@@ -1,0 +1,129 @@
+{
+  "approvalSha256": null,
+  "assetSha256s": [
+    "19db46dc410bb2a1f169e359d712dba759cc085a7ab676c1efc71428f8bd4795",
+    "27d9c6a1b95e61ab4f623c928ee1723a63ec89ff5a148992e39ff102376be2fa",
+    "32a2df0aa44423fc2aad381e27e8cf9e8b60efe6cb15132d48fa74c531678c5d",
+    "39a8d6ee45f75706b969e0ef582d99e0275310bb448153c874238ca7c57b8a7f",
+    "4bc49fbeb3480d1902057d7fbea27b63c030a12f69bc065e5b57f72033a3d8cd",
+    "506b9ceaff373a1ccbda24ca063331445c71b4a637deff81800b544fb2638e86",
+    "514c9280b12f75a1818d75cccfaf0c017c8f58ceb3e9d3496cb27ceeff8fff80",
+    "6ba942a5ff2e4d9e80ebbe47ff1a9e826a92f0094f8942ca55cb4472a5d0a5ee",
+    "837eb1cb531a7f9107d180e1d41b46105b92bb78a1681f922d75d81aa0378307",
+    "8f7f515a611f5ac945f2244ed28f9e6e29dfa8992e6cccac4088399912e1cd23",
+    "9f5103db0dff35e46978489afa9752acff5d41bc7f5883e10244346d80e39b2d",
+    "d10a63d93366432de93186292a1e5e4e0d83bd0f3b9c5b777d0eb567006ac57f",
+    "ec3510d5f95cc9b8ae4e731c734d14e9965ea157ab195b08a5e264a38333b0a8",
+    "ec40b2656e7a6219cf124f78a4a394e142d201d77ad1f63cff10c567c6459464",
+    "f49d65fae43d9601ea4d40c985d6e76d5fe8ea25086046237130837576772cdd"
+  ],
+  "batchId": "3e62e7a99a31bbc957d9db6ac2848bd670db6714595d2edbf44537713f4cfaec",
+  "candidateIds": [
+    "2136d082a5d8ec8344e34472277b0df8cbfbea3e0f68f7f7f736160ce993d851",
+    "975a9cda97901db3b70e7cfdf319500fc312d303a00e04224c59f2775b0122bf",
+    "20a94a1287267d627e4e04cadf51421147fda6d1ef6a4333c067d8b0827d74d1",
+    "09b777525bec5d9040c8376e82a2ee5813f151dccadaccf58e52e4cb4c1a394d"
+  ],
+  "changes": [
+    "Owner supplied wrangled CSV; prior wrangling steps not supplied. Selected profile values retained unchanged.",
+    "Dot products without normalization; signed half-away-from-zero integer quantization at scale 1000.",
+    "Images oriented/color-managed, downsized without enlargement, encoded WebP and stripped of metadata. No endorsement implied."
+  ],
+  "config": {
+    "boardSize": 8,
+    "countPerStrategy": 3,
+    "neighborhoodSize": 8,
+    "reviewCount": 4,
+    "schemaVersion": 1,
+    "seed": 321
+  },
+  "configSha256": "536f270e641d2afb1b49340b3cccabd5151a7adca7c4497f2a82204221a0c245",
+  "credits": [
+    {
+      "allowDerivatives": true,
+      "allowLocalUse": true,
+      "allowRedistribution": true,
+      "artifact": "images",
+      "attribution": "Matchbox test authors",
+      "license": "Self-authored test fixture",
+      "rightsId": "self-authored",
+      "source": "Created in test",
+      "status": "approved"
+    },
+    {
+      "allowDerivatives": true,
+      "allowLocalUse": true,
+      "allowRedistribution": true,
+      "artifact": "embedding",
+      "attribution": "Matchbox test authors",
+      "license": "Self-authored test fixture",
+      "rightsId": "self-authored",
+      "source": "Created in test",
+      "status": "approved"
+    },
+    {
+      "allowDerivatives": true,
+      "allowLocalUse": true,
+      "allowRedistribution": true,
+      "artifact": "mapping",
+      "attribution": "Matchbox test authors",
+      "license": "Self-authored test fixture",
+      "rightsId": "self-authored",
+      "source": "Created in test",
+      "status": "approved"
+    },
+    {
+      "allowDerivatives": true,
+      "allowLocalUse": true,
+      "allowRedistribution": true,
+      "artifact": "dimensionLabels",
+      "attribution": "Matchbox test authors",
+      "license": "Self-authored test fixture",
+      "rightsId": "self-authored",
+      "source": "Created in test",
+      "status": "approved"
+    },
+    {
+      "allowDerivatives": true,
+      "allowLocalUse": true,
+      "allowRedistribution": true,
+      "artifact": "derivedWeights",
+      "attribution": "Matchbox test authors",
+      "license": "Self-authored test fixture",
+      "rightsId": "self-authored",
+      "source": "Created in test",
+      "status": "approved"
+    }
+  ],
+  "datasetVersion": "images-0ef2ad4613d365b8f117b1de838cd065742e8e2168fd9e887a3e5da6e02d3250",
+  "generatorVersion": "candidate-v1",
+  "metricVersion": "dot-69a23c7ab9be4938ab1d25d8b1369aebd062deff41ccfd5b4ceac129d2a08535",
+  "ownerPublicReleaseApproved": false,
+  "puzzleHashes": [
+    {
+      "puzzleId": "puzzle-d17d892e3a0018212256b61e350d77b0de77145187b007a2f6aa127e9048dbe3",
+      "sha256": "0e2e12afb68026942f41cfe334b7145ef34b0a0f622095642a8bfa84f30c81a0"
+    },
+    {
+      "puzzleId": "puzzle-f820e2da5803a0e751bd69b03006d706cc96d7752647912d743958ba7c56dc17",
+      "sha256": "0dd71c7024b0472ac4535a42cfd1350e5ade4b610b23d23bd982efa14a9a8d5c"
+    },
+    {
+      "puzzleId": "puzzle-35e2b33018ce607d5640413b8c57d05d01b7aeae12e6df3e6eeeca2fe796fb0d",
+      "sha256": "f0b1989f2127acb57566a848d2c1e918f2fa734c421c47d32c6600714a341654"
+    },
+    {
+      "puzzleId": "puzzle-b37ae8af8049005e0a147da88505b68f6aa92679c50654cf12daf9ddadb4b1ee",
+      "sha256": "36ee4e13da94e20d76f922679bd73ced7172724500ecad73a1395a7edb2feaa1"
+    }
+  ],
+  "releaseProfile": "local",
+  "schemaVersion": 1,
+  "sourceCatalogSha256": "bfd864211e8645d7a13e741bb34f495f9baa1e55c7d135415ec9b03bd0ff83f9",
+  "tools": {
+    "Pillow": "13.0.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "python": "3.12.6"
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "$defs": {
+    "id": {
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "pair": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "$ref": "#/$defs/id"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "batchId": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "candidates": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "candidateId": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "diagnostics": {
+            "additionalProperties": false,
+            "properties": {
+              "baseline": {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "maximum": 240000000000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "numerator": {
+                    "maximum": 240000000000,
+                    "minimum": -240000000000,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "type": "object"
+              },
+              "denominator": {
+                "maximum": 240000000000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "edgeTotal": {
+                "maximum": 120000000000,
+                "minimum": -120000000000,
+                "type": "integer"
+              },
+              "greedyRegret": {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "maximum": 240000000000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "numerator": {
+                    "maximum": 240000000000,
+                    "minimum": -240000000000,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "type": "object"
+              },
+              "greedyTotal": {
+                "maximum": 8000000000,
+                "minimum": -8000000000,
+                "type": "integer"
+              },
+              "matchingCount": {
+                "maximum": 10395,
+                "minimum": 3,
+                "type": "integer"
+              },
+              "minimumTotal": {
+                "maximum": 8000000000,
+                "minimum": -8000000000,
+                "type": "integer"
+              },
+              "nearOptimalCount": {
+                "maximum": 10395,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "nearOptimalFraction": {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "maximum": 240000000000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "numerator": {
+                    "maximum": 240000000000,
+                    "minimum": -240000000000,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "type": "object"
+              },
+              "optimalTieCount": {
+                "maximum": 10395,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "optimalTotal": {
+                "maximum": 8000000000,
+                "minimum": -8000000000,
+                "type": "integer"
+              },
+              "pairs": {
+                "items": {
+                  "$ref": "#/$defs/pair"
+                },
+                "maxItems": 8,
+                "minItems": 2,
+                "type": "array"
+              },
+              "runnerUpTotal": {
+                "anyOf": [
+                  {
+                    "maximum": 8000000000,
+                    "minimum": -8000000000,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "pairs",
+              "optimalTotal",
+              "edgeTotal",
+              "greedyTotal",
+              "baseline",
+              "denominator",
+              "runnerUpTotal",
+              "optimalTieCount",
+              "matchingCount",
+              "nearOptimalCount",
+              "nearOptimalFraction",
+              "minimumTotal",
+              "greedyRegret"
+            ],
+            "type": "object"
+          },
+          "displayOrder": {
+            "items": {
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 8,
+            "type": "array"
+          },
+          "ids": {
+            "items": {
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 8,
+            "type": "array"
+          },
+          "ordinal": {
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rawAudit": {
+            "additionalProperties": false,
+            "properties": {
+              "quantizedOptimumRawTotal": {
+                "type": "number"
+              },
+              "rawOptimalTotal": {
+                "type": "number"
+              },
+              "rawOptimumQuantizedTotal": {
+                "maximum": 8000000000,
+                "minimum": -8000000000,
+                "type": "integer"
+              },
+              "rawRegret": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "rawOptimalTotal",
+              "quantizedOptimumRawTotal",
+              "rawRegret",
+              "rawOptimumQuantizedTotal"
+            ],
+            "type": "object"
+          },
+          "strategy": {
+            "enum": [
+              "uniform",
+              "neighborhood"
+            ]
+          }
+        },
+        "required": [
+          "candidateId",
+          "ordinal",
+          "strategy",
+          "ids",
+          "displayOrder",
+          "diagnostics",
+          "rawAudit"
+        ],
+        "type": "object"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+    },
+    "config": {
+      "additionalProperties": false,
+      "properties": {
+        "boardSize": {
+          "enum": [
+            8,
+            12
+          ]
+        },
+        "countPerStrategy": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "neighborhoodSize": {
+          "maximum": 128,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "reviewCount": {
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "seed": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "seed",
+        "countPerStrategy",
+        "boardSize",
+        "neighborhoodSize",
+        "reviewCount"
+      ],
+      "type": "object"
+    },
+    "configSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "generatorVersion": {
+      "const": "candidate-v1"
+    },
+    "metric": {
+      "additionalProperties": false,
+      "properties": {
+        "audit": {
+          "additionalProperties": false,
+          "properties": {
+            "edges": {
+              "maximum": 50000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maximumWeight": {
+              "maximum": 1000000000,
+              "minimum": -1000000000,
+              "type": "integer"
+            },
+            "minimumWeight": {
+              "maximum": 1000000000,
+              "minimum": -1000000000,
+              "type": "integer"
+            },
+            "negativeEdges": {
+              "maximum": 50000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rawNegativeEdges": {
+              "maximum": 50000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "zeroEdges": {
+              "maximum": 50000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "edges",
+            "rawNegativeEdges",
+            "negativeEdges",
+            "zeroEdges",
+            "minimumWeight",
+            "maximumWeight"
+          ],
+          "type": "object"
+        },
+        "identity": {
+          "additionalProperties": false,
+          "properties": {
+            "algorithm": {
+              "const": "signed-dot-q1000-v1"
+            },
+            "embedding": {
+              "additionalProperties": false,
+              "properties": {
+                "conceptIds": {
+                  "items": {
+                    "maxLength": 128,
+                    "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+                    "type": "string"
+                  },
+                  "maxItems": 10000,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "coordinatePolicy": {
+                  "enum": [
+                    "signed",
+                    "nonnegative"
+                  ]
+                },
+                "dimensionColumns": {
+                  "items": {
+                    "maxLength": 160,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 4096,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maximum": 4096,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "mappingSha256": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "metricConfig": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "normalization": {
+                      "const": "none"
+                    },
+                    "operation": {
+                      "const": "dot"
+                    },
+                    "quantization": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "rule": {
+                          "const": "half-away-from-zero"
+                        },
+                        "scale": {
+                          "const": 1000
+                        },
+                        "version": {
+                          "const": "signed-half-away-q1000-v1"
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "scale",
+                        "rule"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "normalization",
+                    "quantization"
+                  ],
+                  "type": "object"
+                },
+                "negativeCoordinates": {
+                  "maximum": 40960000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "profileId": {
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+                  "type": "string"
+                },
+                "profileSha256": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "profileVersion": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sourceSha256": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "sourceVersion": {
+                  "maxLength": 160,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "vectorsPath": {
+                  "const": "vectors.npy"
+                },
+                "vectorsSha256": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "profileId",
+                "profileVersion",
+                "sourceVersion",
+                "sourceSha256",
+                "profileSha256",
+                "mappingSha256",
+                "dimensions",
+                "dimensionColumns",
+                "conceptIds",
+                "vectorsPath",
+                "vectorsSha256",
+                "coordinatePolicy",
+                "negativeCoordinates",
+                "metricConfig"
+              ],
+              "type": "object"
+            },
+            "tools": {
+              "additionalProperties": false,
+              "properties": {
+                "numpy": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "python": {
+                  "maxLength": 4096,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "python",
+                "numpy"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "algorithm",
+            "embedding",
+            "tools"
+          ],
+          "type": "object"
+        },
+        "metricVersion": {
+          "pattern": "^dot-[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metricVersion",
+        "identity",
+        "audit"
+      ],
+      "type": "object"
+    },
+    "rejections": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "ids": {
+            "items": {
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 8,
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "strategy": {
+            "enum": [
+              "uniform",
+              "neighborhood"
+            ]
+          }
+        },
+        "required": [
+          "strategy",
+          "ids",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "maxItems": 20000,
+      "minItems": 0,
+      "type": "array"
+    },
+    "reviewSelection": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "candidateId": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "const": "pending"
+          }
+        },
+        "required": [
+          "candidateId",
+          "status",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceCatalogId": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "sourceCatalogSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "tools": {
+      "additionalProperties": false,
+      "properties": {
+        "Pillow": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "networkx": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "numpy": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "python": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "python",
+        "numpy",
+        "networkx",
+        "Pillow"
+      ],
+      "type": "object"
+    },
+    "weightsSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "batchId",
+    "sourceCatalogSha256",
+    "sourceCatalogId",
+    "config",
+    "metric",
+    "weightsSha256",
+    "tools",
+    "candidates",
+    "rejections",
+    "reviewSelection",
+    "configSha256",
+    "generatorVersion"
+  ],
+  "type": "object"
+}

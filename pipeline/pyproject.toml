@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matchbox-data"
+version = "0.2.0"
+description = "Offline Matchbox importer, verified matching generator and static exporter"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.5.5", "Pillow==13.0.0", "jsonschema==4.26.0", "networkx==3.7"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["matchbox_data*"]
+
+[tool.setuptools.package-data]
+matchbox_data = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-config --strict-markers"

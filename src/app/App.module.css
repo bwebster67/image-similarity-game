@@ -1,0 +1,25 @@
+.container {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.eyebrow {
+  color: #45564e;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.intro {
+  font-size: 1.25rem;
+}
+
+.note {
+  color: #45564e;
+  font-size: 0.875rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid #69786f;
+}
+.library { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.library li { background: #fff; border: 1px solid #69786f; border-radius: 0.75rem; padding: 1rem; }
+.primary { background: #254535; color: #fff; }

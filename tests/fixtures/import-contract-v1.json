@@ -1,0 +1,326 @@
+{
+  "catalog": {
+    "assets": [
+      {
+        "bytes": 90,
+        "conceptId": "alpha",
+        "eligible": true,
+        "exifTransposed": false,
+        "height": 32,
+        "iccConverted": false,
+        "imagePath": "assets/ae33210941be333dee0def2b0c1f35f7422b4d1baa7ee07a3e9f6b9526c29d33.webp",
+        "label": "alpha",
+        "reviewReason": "Original solid test image.",
+        "reviewStatus": "approved",
+        "rightsId": "self-authored",
+        "sha256": "ae33210941be333dee0def2b0c1f35f7422b4d1baa7ee07a3e9f6b9526c29d33",
+        "sourceBytes": 144,
+        "sourceFile": "alpha.png",
+        "sourceHeight": 40,
+        "sourceSha256": "9d87acf6af92b0ce7101ed793b72fdebe15f3e4a43167546ac34723441237a44",
+        "sourceWidth": 80,
+        "width": 64
+      },
+      {
+        "bytes": 82,
+        "conceptId": "beta",
+        "eligible": false,
+        "exifTransposed": false,
+        "height": 64,
+        "iccConverted": false,
+        "imagePath": "assets/a0cbe756bd08cdb10b1b1af67662a0ca9751e783bb2eb6d38a7f75a32d0fe4c2.webp",
+        "label": "beta",
+        "reviewReason": "Not visually reviewed.",
+        "reviewStatus": "unreviewed",
+        "rightsId": "self-authored",
+        "sha256": "a0cbe756bd08cdb10b1b1af67662a0ca9751e783bb2eb6d38a7f75a32d0fe4c2",
+        "sourceBytes": 175,
+        "sourceFile": "beta.png",
+        "sourceHeight": 80,
+        "sourceSha256": "7aee5bcf9b8929fa777f4350b19e490cddf65acd6f259dbaf3f735749aed2c14",
+        "sourceWidth": 40,
+        "width": 32
+      }
+    ],
+    "catalogId": "catalog-53e43455ee013e81b28dd042c56a45fac2c96002627c25144b9683cc59620b17",
+    "counts": {
+      "concepts": 2,
+      "decoded": 2,
+      "duplicateConcepts": 0,
+      "eligible": 1,
+      "excluded": 0,
+      "images": 2,
+      "unreviewed": 1
+    },
+    "datasetVersion": "images-c74b721753f6ff54ba961c3dc1f31e69f4417578860b19bea4388517cce967fc",
+    "embedding": {
+      "conceptIds": [
+        "alpha",
+        "beta"
+      ],
+      "coordinatePolicy": "signed",
+      "dimensionColumns": [
+        "x",
+        "y"
+      ],
+      "dimensions": 2,
+      "mappingSha256": "325dbcd06aa684f65319ee4af8ce5f3db209cced325bb050a37b88eb04213f2f",
+      "metricConfig": {
+        "normalization": "none",
+        "operation": "dot",
+        "quantization": {
+          "rule": "half-away-from-zero",
+          "scale": 1000,
+          "version": "signed-half-away-q1000-v1"
+        }
+      },
+      "negativeCoordinates": 1,
+      "profileId": "synthetic-test",
+      "profileSha256": "8d8a3a59f10082b674fcf840a157261cb5a3d350f1d0f9be6a91c05b1c4ea78f",
+      "profileVersion": "v1",
+      "sourceSha256": "e3dc22db666678504b7702c3d2f98c2da972f23e6aeab54c4737db6f50ff0740",
+      "sourceVersion": "self-authored-v1",
+      "vectorsPath": "vectors.npy",
+      "vectorsSha256": "ab44c93511aa04e09d1017c256dc9379a7d870862e79751b7115eb7e7da18410"
+    },
+    "imageSettings": {
+      "maxEdge": 64,
+      "maxPixels": 100000,
+      "maxSourceBytes": 1000000,
+      "quality": 80
+    },
+    "importerVersion": "catalog-import-v1",
+    "provenancePath": "provenance.json",
+    "provenanceSha256": "53e43455ee013e81b28dd042c56a45fac2c96002627c25144b9683cc59620b17",
+    "publicReleaseApproved": false,
+    "rejections": [],
+    "releaseProfile": "local",
+    "rights": {
+      "derivedWeights": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "dimensionLabels": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "embedding": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "images": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "mapping": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "ownerPublicReleaseApproved": false,
+      "schemaVersion": 1
+    },
+    "schemaVersion": 1
+  },
+  "provenance": {
+    "changes": [
+      "CSV columns selected by explicit profile; rows sorted by stable concept ID; values stored unchanged as float64.",
+      "Images EXIF-oriented, color-managed/converted to RGB, resized without enlargement, encoded as WebP and stripped of metadata."
+    ],
+    "embeddingSource": {
+      "filename": "vectors.csv",
+      "sha256": "e3dc22db666678504b7702c3d2f98c2da972f23e6aeab54c4737db6f50ff0740"
+    },
+    "imageInventorySha256": "c74b721753f6ff54ba961c3dc1f31e69f4417578860b19bea4388517cce967fc",
+    "imageSources": [
+      {
+        "bytes": 144,
+        "conceptId": "alpha",
+        "path": "alpha.png",
+        "sha256": "9d87acf6af92b0ce7101ed793b72fdebe15f3e4a43167546ac34723441237a44"
+      },
+      {
+        "bytes": 175,
+        "conceptId": "beta",
+        "path": "beta.png",
+        "sha256": "7aee5bcf9b8929fa777f4350b19e490cddf65acd6f259dbaf3f735749aed2c14"
+      }
+    ],
+    "importerVersion": "catalog-import-v1",
+    "mapping": [
+      [
+        "alpha",
+        "alpha.png"
+      ],
+      [
+        "beta",
+        "beta.png"
+      ]
+    ],
+    "mappingSha256": "325dbcd06aa684f65319ee4af8ce5f3db209cced325bb050a37b88eb04213f2f",
+    "profile": {
+      "coordinatePolicy": "signed",
+      "dimensionColumns": [
+        "x",
+        "y"
+      ],
+      "dimensions": 2,
+      "expectedRows": 2,
+      "expectedSha256": "e3dc22db666678504b7702c3d2f98c2da972f23e6aeab54c4737db6f50ff0740",
+      "idColumn": "id",
+      "imageSettings": {
+        "maxEdge": 64,
+        "maxPixels": 100000,
+        "maxSourceBytes": 1000000,
+        "quality": 80
+      },
+      "metricConfig": {
+        "normalization": "none",
+        "operation": "dot",
+        "quantization": {
+          "rule": "half-away-from-zero",
+          "scale": 1000,
+          "version": "signed-half-away-q1000-v1"
+        }
+      },
+      "profileId": "synthetic-test",
+      "profileVersion": "v1",
+      "schemaVersion": 1,
+      "sourceVersion": "self-authored-v1"
+    },
+    "profileSha256": "8d8a3a59f10082b674fcf840a157261cb5a3d350f1d0f9be6a91c05b1c4ea78f",
+    "review": {
+      "decisions": [
+        {
+          "conceptId": "alpha",
+          "reason": "Original solid test image.",
+          "sourceSha256": "9d87acf6af92b0ce7101ed793b72fdebe15f3e4a43167546ac34723441237a44",
+          "status": "approved"
+        }
+      ],
+      "reviewDate": "2026-11-27",
+      "reviewer": "Test author",
+      "schemaVersion": 1
+    },
+    "rights": {
+      "derivedWeights": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "dimensionLabels": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "embedding": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "images": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "mapping": {
+        "allowDerivatives": true,
+        "allowLocalUse": true,
+        "allowRedistribution": true,
+        "attribution": "Matchbox test authors",
+        "evidence": "This test",
+        "license": "Self-authored test fixture",
+        "reviewDate": "2026-11-27",
+        "reviewer": "Test author",
+        "rightsId": "self-authored",
+        "source": "Created in test",
+        "status": "approved"
+      },
+      "ownerPublicReleaseApproved": false,
+      "schemaVersion": 1
+    },
+    "schemaVersion": 1,
+    "tools": {
+      "Pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "python": "3.12.6",
+      "webp": "1.6.0"
+    }
+  }
+}

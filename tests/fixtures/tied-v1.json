@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "puzzleId": "tied-four",
+  "revision": 1,
+  "datasetVersion": "synthetic-objects-v1",
+  "metricVersion": "fixture-v1",
+  "scoringVersion": "chance-adjusted-v1",
+  "generatorVersion": "hand-authored-v1",
+  "kind": "practice",
+  "weightScale": 1,
+  "provenance": {
+    "kind": "synthetic",
+    "rights": "project-authored-fixture",
+    "description": "Original project fixture: hand-authored integer weights and original SVG drawings, created for local interaction tests. Not SPoSE or human judgments."
+  },
+  "cards": [
+    {
+      "conceptId": "a",
+      "label": "Apple",
+      "imagePath": "demo/assets/apple.svg"
+    },
+    {
+      "conceptId": "b",
+      "label": "Pear",
+      "imagePath": "demo/assets/pear.svg"
+    },
+    {
+      "conceptId": "c",
+      "label": "Lemon",
+      "imagePath": "demo/assets/lemon.svg"
+    },
+    {
+      "conceptId": "d",
+      "label": "Banana",
+      "imagePath": "demo/assets/banana.svg"
+    }
+  ],
+  "edges": [
+    {
+      "pair": [
+        "a",
+        "b"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "a",
+        "c"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "a",
+        "d"
+      ],
+      "weight": 0
+    },
+    {
+      "pair": [
+        "b",
+        "c"
+      ],
+      "weight": 0
+    },
+    {
+      "pair": [
+        "b",
+        "d"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "c",
+        "d"
+      ],
+      "weight": 100
+    }
+  ],
+  "edgeTotal": 400,
+  "solution": {
+    "pairs": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "optimalTotal": 200
+  }
+}

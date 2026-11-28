@@ -1,0 +1,8 @@
+{
+  "boardSize": 8,
+  "countPerStrategy": 50,
+  "neighborhoodSize": 32,
+  "reviewCount": 24,
+  "schemaVersion": 1,
+  "seed": 20261127
+}

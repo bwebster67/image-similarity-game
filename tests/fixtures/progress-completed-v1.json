@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "puzzleId": "golden-four",
+  "revision": 1,
+  "datasetVersion": "synthetic-objects-v1",
+  "metricVersion": "fixture-v1",
+  "scoringVersion": "chance-adjusted-v1",
+  "generatorVersion": "hand-authored-v1",
+  "kind": "practice",
+  "status": "completed",
+  "pairs": [
+    [
+      "a",
+      "c"
+    ],
+    [
+      "b",
+      "d"
+    ]
+  ],
+  "updatedAt": "2026-11-27T12:00:00.000Z",
+  "firstResult": {
+    "total": 165,
+    "scoreTenths": 1000,
+    "perfect": true,
+    "completedAt": "2026-11-27T12:00:00.000Z"
+  }
+}

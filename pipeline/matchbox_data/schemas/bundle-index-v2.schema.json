@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bundleId": {
+      "pattern": "^bundle-[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "catalogPath": {
+      "const": "catalog.json"
+    },
+    "datasetVersion": {
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "metricVersion": {
+      "pattern": "^dot-[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "puzzles": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "practice"
+          },
+          "path": {
+            "pattern": "^puzzles/puzzle-[a-f0-9]{64}\\.json$",
+            "type": "string"
+          },
+          "puzzleId": {
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+            "type": "string"
+          },
+          "revision": {
+            "const": 1
+          },
+          "title": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "puzzleId",
+          "revision",
+          "kind",
+          "title",
+          "path"
+        ],
+        "type": "object"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array"
+    },
+    "releaseProfile": {
+      "enum": [
+        "local",
+        "public"
+      ]
+    },
+    "schemaVersion": {
+      "const": 2
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "bundleId",
+    "catalogPath",
+    "metricVersion",
+    "datasetVersion",
+    "releaseProfile",
+    "puzzles"
+  ],
+  "type": "object"
+}

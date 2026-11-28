@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "id": {
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+      "type": "string"
+    },
+    "pair": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "$ref": "#/$defs/id"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "$id": "urn:matchbox:puzzle:2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cards": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "conceptId": {
+            "$ref": "#/$defs/id"
+          },
+          "imagePath": {
+            "pattern": "^assets/[a-f0-9]{64}\\.webp$",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "conceptId",
+          "label",
+          "imagePath"
+        ],
+        "type": "object"
+      },
+      "maxItems": 12,
+      "minItems": 4,
+      "type": "array"
+    },
+    "datasetVersion": {
+      "$ref": "#/$defs/id"
+    },
+    "edgeTotal": {
+      "maximum": 120000000000,
+      "minimum": -120000000000,
+      "type": "integer"
+    },
+    "edges": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "pair": {
+            "$ref": "#/$defs/pair"
+          },
+          "weight": {
+            "maximum": 1000000000,
+            "minimum": -1000000000,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pair",
+          "weight"
+        ],
+        "type": "object"
+      },
+      "maxItems": 120,
+      "minItems": 6,
+      "type": "array"
+    },
+    "generatorVersion": {
+      "const": "candidate-v1"
+    },
+    "kind": {
+      "const": "practice"
+    },
+    "metricVersion": {
+      "pattern": "^dot-[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "candidateId": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "embedding"
+        },
+        "rights": {
+          "enum": [
+            "owner-authorized-local",
+            "approved-public"
+          ]
+        },
+        "sourceCatalogSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "rights",
+        "description",
+        "sourceCatalogSha256",
+        "candidateId"
+      ],
+      "type": "object"
+    },
+    "puzzleId": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "scoringVersion": {
+      "const": "chance-adjusted-v1"
+    },
+    "solution": {
+      "additionalProperties": false,
+      "properties": {
+        "optimalTotal": {
+          "maximum": 8000000000,
+          "minimum": -8000000000,
+          "type": "integer"
+        },
+        "pairs": {
+          "items": {
+            "$ref": "#/$defs/pair"
+          },
+          "maxItems": 8,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "pairs",
+        "optimalTotal"
+      ],
+      "type": "object"
+    },
+    "weightScale": {
+      "const": 1000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "puzzleId",
+    "revision",
+    "datasetVersion",
+    "metricVersion",
+    "scoringVersion",
+    "generatorVersion",
+    "kind",
+    "weightScale",
+    "provenance",
+    "cards",
+    "edges",
+    "edgeTotal",
+    "solution"
+  ],
+  "title": "Matchbox signed embedding puzzle v2",
+  "type": "object"
+}

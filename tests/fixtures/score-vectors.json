@@ -1,0 +1,82 @@
+[
+  {
+    "fixture": "golden-v1.json",
+    "pairs": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "total": 120,
+    "scoreTenths": 289,
+    "perfect": false
+  },
+  {
+    "fixture": "golden-v1.json",
+    "pairs": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "total": 165,
+    "scoreTenths": 1000,
+    "perfect": true
+  },
+  {
+    "fixture": "golden-v1.json",
+    "pairs": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "total": 20,
+    "scoreTenths": 0,
+    "perfect": false
+  },
+  {
+    "fixture": "tied-v1.json",
+    "pairs": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c",
+        "d"
+      ]
+    ],
+    "total": 200,
+    "scoreTenths": 1000,
+    "perfect": true
+  },
+  {
+    "fixture": "tied-v1.json",
+    "pairs": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "total": 200,
+    "scoreTenths": 1000,
+    "perfect": true
+  }
+]

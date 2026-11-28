@@ -1,0 +1,1276 @@
+[
+  {
+    "allMatchingCount": 3,
+    "allScoresSha256": "9bb657e9a935feb13049ad7c5bcb7dfc3f0c94699e38897099d7f62ca1c355a9",
+    "name": "trap",
+    "puzzle": {
+      "cards": [
+        {
+          "conceptId": "a",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "A"
+        },
+        {
+          "conceptId": "b",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "B"
+        },
+        {
+          "conceptId": "c",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "C"
+        },
+        {
+          "conceptId": "d",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "D"
+        }
+      ],
+      "datasetVersion": "self-authored-goldens-v2",
+      "edgeTotal": 305,
+      "edges": [
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "weight": 95
+        },
+        {
+          "pair": [
+            "a",
+            "c"
+          ],
+          "weight": 85
+        },
+        {
+          "pair": [
+            "a",
+            "d"
+          ],
+          "weight": 10
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "weight": 10
+        },
+        {
+          "pair": [
+            "b",
+            "d"
+          ],
+          "weight": 80
+        },
+        {
+          "pair": [
+            "c",
+            "d"
+          ],
+          "weight": 25
+        }
+      ],
+      "generatorVersion": "candidate-v1",
+      "kind": "practice",
+      "metricVersion": "dot-1111111111111111111111111111111111111111111111111111111111111111",
+      "provenance": {
+        "candidateId": "11ba65852271cd24c56c865a9635b90616326949ff2bf6cd07eacaf788bad320",
+        "description": "Self-authored mathematical contract fixture; these are invented weights, not a real embedding.",
+        "kind": "embedding",
+        "rights": "owner-authorized-local",
+        "sourceCatalogSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "puzzleId": "puzzle-e5ecc2325f1f7a039b3f1cd492bab29b82112d4c8da16094c68efeb1173dbb23",
+      "revision": 1,
+      "schemaVersion": 2,
+      "scoringVersion": "chance-adjusted-v1",
+      "solution": {
+        "optimalTotal": 165,
+        "pairs": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ]
+      },
+      "weightScale": 1000
+    },
+    "vectors": [
+      {
+        "pairs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 289,
+        "total": 120
+      },
+      {
+        "pairs": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        "perfect": true,
+        "scoreTenths": 1000,
+        "total": 165
+      },
+      {
+        "pairs": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 0,
+        "total": 20
+      }
+    ]
+  },
+  {
+    "allMatchingCount": 3,
+    "allScoresSha256": "79150631f2044a0c1dc61732653bed5afa4288a87fb4d709cc4904c7853da058",
+    "name": "negative-optimum",
+    "puzzle": {
+      "cards": [
+        {
+          "conceptId": "a",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "A"
+        },
+        {
+          "conceptId": "b",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "B"
+        },
+        {
+          "conceptId": "c",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "C"
+        },
+        {
+          "conceptId": "d",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "D"
+        }
+      ],
+      "datasetVersion": "self-authored-goldens-v2",
+      "edgeTotal": -295,
+      "edges": [
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "weight": -5
+        },
+        {
+          "pair": [
+            "a",
+            "c"
+          ],
+          "weight": -15
+        },
+        {
+          "pair": [
+            "a",
+            "d"
+          ],
+          "weight": -90
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "weight": -90
+        },
+        {
+          "pair": [
+            "b",
+            "d"
+          ],
+          "weight": -20
+        },
+        {
+          "pair": [
+            "c",
+            "d"
+          ],
+          "weight": -75
+        }
+      ],
+      "generatorVersion": "candidate-v1",
+      "kind": "practice",
+      "metricVersion": "dot-1111111111111111111111111111111111111111111111111111111111111111",
+      "provenance": {
+        "candidateId": "9959a14363cbf9a42f2a05658963ad2cffa2c58287d3f1987a3e50048e657b08",
+        "description": "Self-authored mathematical contract fixture; these are invented weights, not a real embedding.",
+        "kind": "embedding",
+        "rights": "owner-authorized-local",
+        "sourceCatalogSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "puzzleId": "puzzle-e60d21ab9de330fac21e44e5693f068c0da180b5a86c981358efcf4d8728aceb",
+      "revision": 1,
+      "schemaVersion": 2,
+      "scoringVersion": "chance-adjusted-v1",
+      "solution": {
+        "optimalTotal": -35,
+        "pairs": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ]
+      },
+      "weightScale": 1000
+    },
+    "vectors": [
+      {
+        "pairs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 289,
+        "total": -80
+      },
+      {
+        "pairs": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        "perfect": true,
+        "scoreTenths": 1000,
+        "total": -35
+      },
+      {
+        "pairs": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 0,
+        "total": -180
+      }
+    ]
+  },
+  {
+    "allMatchingCount": 3,
+    "allScoresSha256": "3b3d211aff0a3aac4992b62b67590c737da70f6c67f8dc821044fbb718287db5",
+    "name": "ties",
+    "puzzle": {
+      "cards": [
+        {
+          "conceptId": "a",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "A"
+        },
+        {
+          "conceptId": "b",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "B"
+        },
+        {
+          "conceptId": "c",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "C"
+        },
+        {
+          "conceptId": "d",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "D"
+        }
+      ],
+      "datasetVersion": "self-authored-goldens-v2",
+      "edgeTotal": 22,
+      "edges": [
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "weight": 5
+        },
+        {
+          "pair": [
+            "a",
+            "c"
+          ],
+          "weight": 5
+        },
+        {
+          "pair": [
+            "a",
+            "d"
+          ],
+          "weight": 1
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "weight": 1
+        },
+        {
+          "pair": [
+            "b",
+            "d"
+          ],
+          "weight": 5
+        },
+        {
+          "pair": [
+            "c",
+            "d"
+          ],
+          "weight": 5
+        }
+      ],
+      "generatorVersion": "candidate-v1",
+      "kind": "practice",
+      "metricVersion": "dot-1111111111111111111111111111111111111111111111111111111111111111",
+      "provenance": {
+        "candidateId": "abeda62fefc1b342f793615a0217913d3b61eb67a0015c08d9f0dbcc5fa8b3fd",
+        "description": "Self-authored mathematical contract fixture; these are invented weights, not a real embedding.",
+        "kind": "embedding",
+        "rights": "owner-authorized-local",
+        "sourceCatalogSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "puzzleId": "puzzle-bd3813038acfeceb5b9a213bf24896b45be18dde050d26cf75d5c3e809de2ae5",
+      "revision": 1,
+      "schemaVersion": 2,
+      "scoringVersion": "chance-adjusted-v1",
+      "solution": {
+        "optimalTotal": 10,
+        "pairs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      },
+      "weightScale": 1000
+    },
+    "vectors": [
+      {
+        "pairs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "perfect": true,
+        "scoreTenths": 1000,
+        "total": 10
+      },
+      {
+        "pairs": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        "perfect": true,
+        "scoreTenths": 1000,
+        "total": 10
+      },
+      {
+        "pairs": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 0,
+        "total": 2
+      }
+    ]
+  },
+  {
+    "allMatchingCount": 3,
+    "allScoresSha256": "a00b0cb32fbc97947ea62a8e297568e43ce18d4c651bb9764af54420e7e04ecd",
+    "name": "safe-boundary",
+    "puzzle": {
+      "cards": [
+        {
+          "conceptId": "a",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "A"
+        },
+        {
+          "conceptId": "b",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "B"
+        },
+        {
+          "conceptId": "c",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "C"
+        },
+        {
+          "conceptId": "d",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "D"
+        }
+      ],
+      "datasetVersion": "self-authored-goldens-v2",
+      "edgeTotal": 1999999998,
+      "edges": [
+        {
+          "pair": [
+            "a",
+            "b"
+          ],
+          "weight": 1000000000
+        },
+        {
+          "pair": [
+            "a",
+            "c"
+          ],
+          "weight": 999999999
+        },
+        {
+          "pair": [
+            "a",
+            "d"
+          ],
+          "weight": -1000000000
+        },
+        {
+          "pair": [
+            "b",
+            "c"
+          ],
+          "weight": -1000000000
+        },
+        {
+          "pair": [
+            "b",
+            "d"
+          ],
+          "weight": 999999999
+        },
+        {
+          "pair": [
+            "c",
+            "d"
+          ],
+          "weight": 1000000000
+        }
+      ],
+      "generatorVersion": "candidate-v1",
+      "kind": "practice",
+      "metricVersion": "dot-1111111111111111111111111111111111111111111111111111111111111111",
+      "provenance": {
+        "candidateId": "36c230afa2c4ee2d3a6772c8a33b123201dad64dd1abb33ec91d3f05a5c9b6cf",
+        "description": "Self-authored mathematical contract fixture; these are invented weights, not a real embedding.",
+        "kind": "embedding",
+        "rights": "owner-authorized-local",
+        "sourceCatalogSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "puzzleId": "puzzle-6675c9524907919c2dd90f5a588f136cbd78e0892bf2364d5083d32193347b1e",
+      "revision": 1,
+      "schemaVersion": 2,
+      "scoringVersion": "chance-adjusted-v1",
+      "solution": {
+        "optimalTotal": 2000000000,
+        "pairs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      },
+      "weightScale": 1000
+    },
+    "vectors": [
+      {
+        "pairs": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "perfect": true,
+        "scoreTenths": 1000,
+        "total": 2000000000
+      },
+      {
+        "pairs": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 999,
+        "total": 1999999998
+      },
+      {
+        "pairs": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 0,
+        "total": -2000000000
+      }
+    ]
+  },
+  {
+    "allMatchingCount": 10395,
+    "allScoresSha256": "66deb63fd661d8ab6aa4dce5d092c46a7cb43738363e56db81349e362979e4c8",
+    "name": "signed-twelve",
+    "puzzle": {
+      "cards": [
+        {
+          "conceptId": "object-01",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-01"
+        },
+        {
+          "conceptId": "object-02",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-02"
+        },
+        {
+          "conceptId": "object-03",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-03"
+        },
+        {
+          "conceptId": "object-04",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-04"
+        },
+        {
+          "conceptId": "object-05",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-05"
+        },
+        {
+          "conceptId": "object-06",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-06"
+        },
+        {
+          "conceptId": "object-07",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-07"
+        },
+        {
+          "conceptId": "object-08",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-08"
+        },
+        {
+          "conceptId": "object-09",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-09"
+        },
+        {
+          "conceptId": "object-10",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-10"
+        },
+        {
+          "conceptId": "object-11",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-11"
+        },
+        {
+          "conceptId": "object-12",
+          "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+          "label": "OBJECT-12"
+        }
+      ],
+      "datasetVersion": "self-authored-goldens-v2",
+      "edgeTotal": -31845,
+      "edges": [
+        {
+          "pair": [
+            "object-01",
+            "object-02"
+          ],
+          "weight": -405
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-03"
+          ],
+          "weight": -415
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-04"
+          ],
+          "weight": -490
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-05"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-06"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-07"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-08"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-09"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-10"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-11"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-01",
+            "object-12"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-03"
+          ],
+          "weight": -490
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-04"
+          ],
+          "weight": -420
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-05"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-06"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-07"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-08"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-09"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-10"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-11"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-02",
+            "object-12"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-04"
+          ],
+          "weight": -475
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-05"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-06"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-07"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-08"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-09"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-10"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-11"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-03",
+            "object-12"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-04",
+            "object-05"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-04",
+            "object-06"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-04",
+            "object-07"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-04",
+            "object-08"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-04",
+            "object-09"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-04",
+            "object-10"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-04",
+            "object-11"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-04",
+            "object-12"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-05",
+            "object-06"
+          ],
+          "weight": -405
+        },
+        {
+          "pair": [
+            "object-05",
+            "object-07"
+          ],
+          "weight": -415
+        },
+        {
+          "pair": [
+            "object-05",
+            "object-08"
+          ],
+          "weight": -490
+        },
+        {
+          "pair": [
+            "object-05",
+            "object-09"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-05",
+            "object-10"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-05",
+            "object-11"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-05",
+            "object-12"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-06",
+            "object-07"
+          ],
+          "weight": -490
+        },
+        {
+          "pair": [
+            "object-06",
+            "object-08"
+          ],
+          "weight": -420
+        },
+        {
+          "pair": [
+            "object-06",
+            "object-09"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-06",
+            "object-10"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-06",
+            "object-11"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-06",
+            "object-12"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-07",
+            "object-08"
+          ],
+          "weight": -475
+        },
+        {
+          "pair": [
+            "object-07",
+            "object-09"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-07",
+            "object-10"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-07",
+            "object-11"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-07",
+            "object-12"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-08",
+            "object-09"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-08",
+            "object-10"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-08",
+            "object-11"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-08",
+            "object-12"
+          ],
+          "weight": -495
+        },
+        {
+          "pair": [
+            "object-09",
+            "object-10"
+          ],
+          "weight": -405
+        },
+        {
+          "pair": [
+            "object-09",
+            "object-11"
+          ],
+          "weight": -415
+        },
+        {
+          "pair": [
+            "object-09",
+            "object-12"
+          ],
+          "weight": -490
+        },
+        {
+          "pair": [
+            "object-10",
+            "object-11"
+          ],
+          "weight": -490
+        },
+        {
+          "pair": [
+            "object-10",
+            "object-12"
+          ],
+          "weight": -420
+        },
+        {
+          "pair": [
+            "object-11",
+            "object-12"
+          ],
+          "weight": -475
+        }
+      ],
+      "generatorVersion": "candidate-v1",
+      "kind": "practice",
+      "metricVersion": "dot-1111111111111111111111111111111111111111111111111111111111111111",
+      "provenance": {
+        "candidateId": "66e09a39a0ce7bb89d9a4f29461d7a7e76e616b7a0f6fe4d7f1395fd007fa625",
+        "description": "Self-authored mathematical contract fixture; these are invented weights, not a real embedding.",
+        "kind": "embedding",
+        "rights": "owner-authorized-local",
+        "sourceCatalogSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "puzzleId": "puzzle-fdcd227af6dff4c79e07c2f8263839f3afd589e84e7ae3b132f079d49aed71b1",
+      "revision": 1,
+      "schemaVersion": 2,
+      "scoringVersion": "chance-adjusted-v1",
+      "solution": {
+        "optimalTotal": -2505,
+        "pairs": [
+          [
+            "object-01",
+            "object-03"
+          ],
+          [
+            "object-02",
+            "object-04"
+          ],
+          [
+            "object-05",
+            "object-07"
+          ],
+          [
+            "object-06",
+            "object-08"
+          ],
+          [
+            "object-09",
+            "object-11"
+          ],
+          [
+            "object-10",
+            "object-12"
+          ]
+        ]
+      },
+      "weightScale": 1000
+    },
+    "vectors": [
+      {
+        "pairs": [
+          [
+            "object-01",
+            "object-02"
+          ],
+          [
+            "object-03",
+            "object-04"
+          ],
+          [
+            "object-05",
+            "object-06"
+          ],
+          [
+            "object-07",
+            "object-08"
+          ],
+          [
+            "object-09",
+            "object-10"
+          ],
+          [
+            "object-11",
+            "object-12"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 653,
+        "total": -2640
+      },
+      {
+        "pairs": [
+          [
+            "object-01",
+            "object-05"
+          ],
+          [
+            "object-02",
+            "object-06"
+          ],
+          [
+            "object-03",
+            "object-09"
+          ],
+          [
+            "object-04",
+            "object-10"
+          ],
+          [
+            "object-07",
+            "object-11"
+          ],
+          [
+            "object-08",
+            "object-12"
+          ]
+        ],
+        "perfect": false,
+        "scoreTenths": 0,
+        "total": -2970
+      },
+      {
+        "pairs": [
+          [
+            "object-01",
+            "object-03"
+          ],
+          [
+            "object-02",
+            "object-04"
+          ],
+          [
+            "object-05",
+            "object-07"
+          ],
+          [
+            "object-06",
+            "object-08"
+          ],
+          [
+            "object-09",
+            "object-11"
+          ],
+          [
+            "object-10",
+            "object-12"
+          ]
+        ],
+        "perfect": true,
+        "scoreTenths": 1000,
+        "total": -2505
+      }
+    ]
+  }
+]

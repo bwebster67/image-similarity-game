@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "profileVersion",
+    "sourceVersion",
+    "expectedSha256",
+    "idColumn",
+    "dimensions",
+    "dimensionColumns",
+    "expectedRows",
+    "coordinatePolicy",
+    "metricConfig",
+    "imageSettings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "profileId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+      "maxLength": 128
+    },
+    "profileVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "sourceVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "expectedSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "idColumn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "dimensions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096
+    },
+    "dimensionColumns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "minItems": 1,
+      "maxItems": 4096,
+      "uniqueItems": true
+    },
+    "expectedRows": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "coordinatePolicy": {
+      "enum": [
+        "signed",
+        "nonnegative"
+      ]
+    },
+    "metricConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "normalization",
+        "quantization"
+      ],
+      "properties": {
+        "operation": {
+          "const": "dot"
+        },
+        "normalization": {
+          "const": "none"
+        },
+        "quantization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "scale",
+            "rule"
+          ],
+          "properties": {
+            "version": {
+              "const": "signed-half-away-q1000-v1"
+            },
+            "scale": {
+              "const": 1000
+            },
+            "rule": {
+              "const": "half-away-from-zero"
+            }
+          }
+        }
+      }
+    },
+    "imageSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxEdge",
+        "quality",
+        "maxPixels",
+        "maxSourceBytes"
+      ],
+      "properties": {
+        "maxEdge": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 512
+        },
+        "quality": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "maxPixels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40000000
+        },
+        "maxSourceBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50000000
+        }
+      }
+    }
+  }
+}

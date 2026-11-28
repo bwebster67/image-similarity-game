@@ -1,0 +1,38 @@
+{
+  "bundleId": "bundle-8fdf58be35f4d2b096749936272e85d5d520ab71511c8061ac2ddf51230b3917",
+  "catalogPath": "catalog.json",
+  "datasetVersion": "images-0ef2ad4613d365b8f117b1de838cd065742e8e2168fd9e887a3e5da6e02d3250",
+  "metricVersion": "dot-69a23c7ab9be4938ab1d25d8b1369aebd062deff41ccfd5b4ceac129d2a08535",
+  "puzzles": [
+    {
+      "kind": "practice",
+      "path": "puzzles/puzzle-d17d892e3a0018212256b61e350d77b0de77145187b007a2f6aa127e9048dbe3.json",
+      "puzzleId": "puzzle-d17d892e3a0018212256b61e350d77b0de77145187b007a2f6aa127e9048dbe3",
+      "revision": 1,
+      "title": "Candidate 1 (uniform)"
+    },
+    {
+      "kind": "practice",
+      "path": "puzzles/puzzle-f820e2da5803a0e751bd69b03006d706cc96d7752647912d743958ba7c56dc17.json",
+      "puzzleId": "puzzle-f820e2da5803a0e751bd69b03006d706cc96d7752647912d743958ba7c56dc17",
+      "revision": 1,
+      "title": "Candidate 2 (uniform)"
+    },
+    {
+      "kind": "practice",
+      "path": "puzzles/puzzle-35e2b33018ce607d5640413b8c57d05d01b7aeae12e6df3e6eeeca2fe796fb0d.json",
+      "puzzleId": "puzzle-35e2b33018ce607d5640413b8c57d05d01b7aeae12e6df3e6eeeca2fe796fb0d",
+      "revision": 1,
+      "title": "Candidate 3 (neighborhood)"
+    },
+    {
+      "kind": "practice",
+      "path": "puzzles/puzzle-b37ae8af8049005e0a147da88505b68f6aa92679c50654cf12daf9ddadb4b1ee.json",
+      "puzzleId": "puzzle-b37ae8af8049005e0a147da88505b68f6aa92679c50654cf12daf9ddadb4b1ee",
+      "revision": 1,
+      "title": "Candidate 4 (neighborhood)"
+    }
+  ],
+  "releaseProfile": "local",
+  "schemaVersion": 2
+}

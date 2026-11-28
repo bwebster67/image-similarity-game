@@ -1,0 +1,736 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "changes": {
+      "items": {
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array"
+    },
+    "embeddingSource": {
+      "additionalProperties": false,
+      "properties": {
+        "filename": {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "filename",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "imageInventorySha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "imageSources": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "maximum": 1000000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "conceptId": {
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+            "type": "string"
+          },
+          "path": {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "conceptId",
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "type": "object"
+      },
+      "maxItems": 10000,
+      "minItems": 0,
+      "type": "array"
+    },
+    "importerVersion": {
+      "const": "catalog-import-v1"
+    },
+    "mapping": {
+      "items": {
+        "items": false,
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "maxLength": 128,
+            "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+            "type": "string"
+          },
+          {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "maxItems": 10000,
+      "minItems": 0,
+      "type": "array"
+    },
+    "mappingSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "profile": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinatePolicy": {
+          "enum": [
+            "signed",
+            "nonnegative"
+          ]
+        },
+        "dimensionColumns": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "dimensions": {
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "expectedRows": {
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "expectedSha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "idColumn": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "imageSettings": {
+          "additionalProperties": false,
+          "properties": {
+            "maxEdge": {
+              "maximum": 512,
+              "minimum": 16,
+              "type": "integer"
+            },
+            "maxPixels": {
+              "maximum": 40000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxSourceBytes": {
+              "maximum": 50000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "quality": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "maxEdge",
+            "quality",
+            "maxPixels",
+            "maxSourceBytes"
+          ],
+          "type": "object"
+        },
+        "metricConfig": {
+          "additionalProperties": false,
+          "properties": {
+            "normalization": {
+              "const": "none"
+            },
+            "operation": {
+              "const": "dot"
+            },
+            "quantization": {
+              "additionalProperties": false,
+              "properties": {
+                "rule": {
+                  "const": "half-away-from-zero"
+                },
+                "scale": {
+                  "const": 1000
+                },
+                "version": {
+                  "const": "signed-half-away-q1000-v1"
+                }
+              },
+              "required": [
+                "version",
+                "scale",
+                "rule"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "operation",
+            "normalization",
+            "quantization"
+          ],
+          "type": "object"
+        },
+        "profileId": {
+          "maxLength": 128,
+          "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+          "type": "string"
+        },
+        "profileVersion": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "sourceVersion": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "profileId",
+        "profileVersion",
+        "sourceVersion",
+        "expectedSha256",
+        "idColumn",
+        "dimensions",
+        "dimensionColumns",
+        "expectedRows",
+        "coordinatePolicy",
+        "metricConfig",
+        "imageSettings"
+      ],
+      "type": "object"
+    },
+    "profileSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "review": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "decisions": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "conceptId": {
+                "maxLength": 128,
+                "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+                "type": "string"
+              },
+              "reason": {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              "sourceSha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "approved",
+                  "excluded"
+                ]
+              }
+            },
+            "required": [
+              "conceptId",
+              "status",
+              "reason",
+              "sourceSha256"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "minItems": 0,
+          "type": "array"
+        },
+        "reviewDate": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "type": "string"
+        },
+        "reviewer": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "reviewer",
+        "reviewDate",
+        "decisions"
+      ],
+      "type": "object"
+    },
+    "rights": {
+      "additionalProperties": false,
+      "properties": {
+        "derivedWeights": {
+          "additionalProperties": false,
+          "properties": {
+            "allowDerivatives": {
+              "type": "boolean"
+            },
+            "allowLocalUse": {
+              "type": "boolean"
+            },
+            "allowRedistribution": {
+              "type": "boolean"
+            },
+            "attribution": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "evidence": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "license": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "reviewDate": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            "reviewer": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "rightsId": {
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "source": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "local-only",
+                "unknown",
+                "rejected"
+              ]
+            }
+          },
+          "required": [
+            "rightsId",
+            "status",
+            "license",
+            "allowLocalUse",
+            "allowRedistribution",
+            "allowDerivatives",
+            "source",
+            "attribution",
+            "evidence",
+            "reviewer",
+            "reviewDate"
+          ],
+          "type": "object"
+        },
+        "dimensionLabels": {
+          "additionalProperties": false,
+          "properties": {
+            "allowDerivatives": {
+              "type": "boolean"
+            },
+            "allowLocalUse": {
+              "type": "boolean"
+            },
+            "allowRedistribution": {
+              "type": "boolean"
+            },
+            "attribution": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "evidence": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "license": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "reviewDate": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            "reviewer": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "rightsId": {
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "source": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "local-only",
+                "unknown",
+                "rejected"
+              ]
+            }
+          },
+          "required": [
+            "rightsId",
+            "status",
+            "license",
+            "allowLocalUse",
+            "allowRedistribution",
+            "allowDerivatives",
+            "source",
+            "attribution",
+            "evidence",
+            "reviewer",
+            "reviewDate"
+          ],
+          "type": "object"
+        },
+        "embedding": {
+          "additionalProperties": false,
+          "properties": {
+            "allowDerivatives": {
+              "type": "boolean"
+            },
+            "allowLocalUse": {
+              "type": "boolean"
+            },
+            "allowRedistribution": {
+              "type": "boolean"
+            },
+            "attribution": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "evidence": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "license": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "reviewDate": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            "reviewer": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "rightsId": {
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "source": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "local-only",
+                "unknown",
+                "rejected"
+              ]
+            }
+          },
+          "required": [
+            "rightsId",
+            "status",
+            "license",
+            "allowLocalUse",
+            "allowRedistribution",
+            "allowDerivatives",
+            "source",
+            "attribution",
+            "evidence",
+            "reviewer",
+            "reviewDate"
+          ],
+          "type": "object"
+        },
+        "images": {
+          "additionalProperties": false,
+          "properties": {
+            "allowDerivatives": {
+              "type": "boolean"
+            },
+            "allowLocalUse": {
+              "type": "boolean"
+            },
+            "allowRedistribution": {
+              "type": "boolean"
+            },
+            "attribution": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "evidence": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "license": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "reviewDate": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            "reviewer": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "rightsId": {
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "source": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "local-only",
+                "unknown",
+                "rejected"
+              ]
+            }
+          },
+          "required": [
+            "rightsId",
+            "status",
+            "license",
+            "allowLocalUse",
+            "allowRedistribution",
+            "allowDerivatives",
+            "source",
+            "attribution",
+            "evidence",
+            "reviewer",
+            "reviewDate"
+          ],
+          "type": "object"
+        },
+        "mapping": {
+          "additionalProperties": false,
+          "properties": {
+            "allowDerivatives": {
+              "type": "boolean"
+            },
+            "allowLocalUse": {
+              "type": "boolean"
+            },
+            "allowRedistribution": {
+              "type": "boolean"
+            },
+            "attribution": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            "evidence": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "license": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "reviewDate": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string"
+            },
+            "reviewer": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "rightsId": {
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$",
+              "type": "string"
+            },
+            "source": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "approved",
+                "local-only",
+                "unknown",
+                "rejected"
+              ]
+            }
+          },
+          "required": [
+            "rightsId",
+            "status",
+            "license",
+            "allowLocalUse",
+            "allowRedistribution",
+            "allowDerivatives",
+            "source",
+            "attribution",
+            "evidence",
+            "reviewer",
+            "reviewDate"
+          ],
+          "type": "object"
+        },
+        "ownerPublicReleaseApproved": {
+          "type": "boolean"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "ownerPublicReleaseApproved",
+        "images",
+        "embedding",
+        "mapping",
+        "dimensionLabels",
+        "derivedWeights"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "tools": {
+      "additionalProperties": false,
+      "properties": {
+        "Pillow": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "numpy": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "python": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "webp": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "python",
+        "numpy",
+        "Pillow",
+        "webp"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "importerVersion",
+    "tools",
+    "embeddingSource",
+    "profile",
+    "profileSha256",
+    "mapping",
+    "mappingSha256",
+    "imageInventorySha256",
+    "imageSources",
+    "rights",
+    "review",
+    "changes"
+  ],
+  "type": "object"
+}

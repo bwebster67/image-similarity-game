@@ -1,0 +1,23 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1d3026;
+  background: #f5f4ef;
+  line-height: 1.6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+h1 { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; margin-block: 1rem; }
+h2 { font-size: 1.25rem; line-height: 1.4; }
+p, h1, h2, h3, span { overflow-wrap: anywhere; }
+button { font: inherit; color: inherit; cursor: pointer; min-height: 44px; padding: 0.5rem 0.85rem; border: 1px solid #69786f; border-radius: 0.5rem; background: #fff; }
+button:disabled { cursor: default; opacity: 0.55; }
+.navigation-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 1rem; }
+summary { min-height: 44px; cursor: pointer; padding-block: 0.5rem; }
+:focus-visible { outline: 3px solid #245cc7; outline-offset: 4px; }
+.collection-switch { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.75rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid #69786f; }
+.collection-switch a { color: #254535; min-height: 44px; display: inline-flex; align-items: center; }
+.collection-switch a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
+main { overflow-wrap: anywhere; }

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "bundleId": "synthetic-library-v1",
+  "puzzles": [
+    {
+      "puzzleId": "synthetic-tutorial",
+      "revision": 1,
+      "kind": "tutorial",
+      "title": "Learn to match",
+      "path": "demo/tutorial-v1.json"
+    },
+    {
+      "puzzleId": "synthetic-twelve",
+      "revision": 1,
+      "kind": "practice",
+      "title": "The greedy trap",
+      "path": "demo/standard-v1.json"
+    },
+    {
+      "puzzleId": "synthetic-ties",
+      "revision": 1,
+      "kind": "practice",
+      "title": "More than one best",
+      "path": "demo/ties-v1.json"
+    }
+  ]
+}

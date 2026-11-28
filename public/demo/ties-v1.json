@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "puzzleId": "synthetic-ties",
+  "revision": 1,
+  "datasetVersion": "synthetic-objects-v1",
+  "metricVersion": "fixture-v1",
+  "scoringVersion": "chance-adjusted-v1",
+  "generatorVersion": "hand-authored-v1",
+  "kind": "practice",
+  "weightScale": 1,
+  "provenance": {
+    "kind": "synthetic",
+    "rights": "project-authored-fixture",
+    "description": "Original project fixture: hand-authored integer weights and original SVG drawings, created for local interaction tests. Not SPoSE or human judgments."
+  },
+  "cards": [
+    {
+      "conceptId": "object-08",
+      "label": "Glass",
+      "imagePath": "demo/assets/glass.svg"
+    },
+    {
+      "conceptId": "object-03",
+      "label": "Lemon",
+      "imagePath": "demo/assets/lemon.svg"
+    },
+    {
+      "conceptId": "object-10",
+      "label": "Sneaker",
+      "imagePath": "demo/assets/sneaker.svg"
+    },
+    {
+      "conceptId": "object-05",
+      "label": "Mug",
+      "imagePath": "demo/assets/mug.svg"
+    },
+    {
+      "conceptId": "object-12",
+      "label": "Scarf",
+      "imagePath": "demo/assets/scarf.svg"
+    },
+    {
+      "conceptId": "object-07",
+      "label": "Bottle",
+      "imagePath": "demo/assets/bottle.svg"
+    },
+    {
+      "conceptId": "object-02",
+      "label": "Pear",
+      "imagePath": "demo/assets/pear.svg"
+    },
+    {
+      "conceptId": "object-09",
+      "label": "Boot",
+      "imagePath": "demo/assets/boot.svg"
+    },
+    {
+      "conceptId": "object-04",
+      "label": "Banana",
+      "imagePath": "demo/assets/banana.svg"
+    },
+    {
+      "conceptId": "object-11",
+      "label": "Mitten",
+      "imagePath": "demo/assets/mitten.svg"
+    },
+    {
+      "conceptId": "object-06",
+      "label": "Teapot",
+      "imagePath": "demo/assets/teapot.svg"
+    },
+    {
+      "conceptId": "object-01",
+      "label": "Apple",
+      "imagePath": "demo/assets/apple.svg"
+    }
+  ],
+  "edges": [
+    {
+      "pair": [
+        "object-01",
+        "object-02"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-03"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-04"
+      ],
+      "weight": 0
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-05"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-06"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-07"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-08"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-09"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-10"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-11"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-01",
+        "object-12"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-03"
+      ],
+      "weight": 0
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-04"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-05"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-06"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-07"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-08"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-09"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-10"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-11"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-12"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-04"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-05"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-06"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-07"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-08"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-09"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-10"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-11"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-03",
+        "object-12"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-05"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-06"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-07"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-08"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-09"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-10"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-11"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-12"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-06"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-07"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-08"
+      ],
+      "weight": 0
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-09"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-10"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-11"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-12"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-07"
+      ],
+      "weight": 0
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-08"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-09"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-10"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-11"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-12"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-07",
+        "object-08"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-07",
+        "object-09"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-07",
+        "object-10"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-07",
+        "object-11"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-07",
+        "object-12"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-08",
+        "object-09"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-08",
+        "object-10"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-08",
+        "object-11"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-08",
+        "object-12"
+      ],
+      "weight": 5
+    },
+    {
+      "pair": [
+        "object-09",
+        "object-10"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-09",
+        "object-11"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-09",
+        "object-12"
+      ],
+      "weight": 0
+    },
+    {
+      "pair": [
+        "object-10",
+        "object-11"
+      ],
+      "weight": 0
+    },
+    {
+      "pair": [
+        "object-10",
+        "object-12"
+      ],
+      "weight": 100
+    },
+    {
+      "pair": [
+        "object-11",
+        "object-12"
+      ],
+      "weight": 100
+    }
+  ],
+  "edgeTotal": 1440,
+  "solution": {
+    "pairs": [
+      [
+        "object-01",
+        "object-02"
+      ],
+      [
+        "object-03",
+        "object-04"
+      ],
+      [
+        "object-05",
+        "object-06"
+      ],
+      [
+        "object-07",
+        "object-08"
+      ],
+      [
+        "object-09",
+        "object-10"
+      ],
+      [
+        "object-11",
+        "object-12"
+      ]
+    ],
+    "optimalTotal": 600
+  }
+}

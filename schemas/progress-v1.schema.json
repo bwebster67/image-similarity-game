@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "puzzleId",
+    "revision",
+    "datasetVersion",
+    "metricVersion",
+    "scoringVersion",
+    "generatorVersion",
+    "kind",
+    "status",
+    "pairs",
+    "updatedAt",
+    "firstResult"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "puzzleId": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "datasetVersion": {
+      "$ref": "#/$defs/id"
+    },
+    "metricVersion": {
+      "const": "fixture-v1"
+    },
+    "scoringVersion": {
+      "const": "chance-adjusted-v1"
+    },
+    "generatorVersion": {
+      "const": "hand-authored-v1"
+    },
+    "kind": {
+      "enum": [
+        "tutorial",
+        "practice"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "completed"
+      ]
+    },
+    "pairs": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/pair"
+      }
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "firstResult": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total",
+            "scoreTenths",
+            "perfect",
+            "completedAt"
+          ],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8000000000
+            },
+            "scoreTenths": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "perfect": {
+              "type": "boolean"
+            },
+            "completedAt": {
+              "$ref": "#/$defs/timestamp"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "pair": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "$ref": "#/$defs/id"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "draft"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "firstResult": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "firstResult": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total",
+              "scoreTenths",
+              "perfect",
+              "completedAt"
+            ],
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8000000000
+              },
+              "scoreTenths": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "perfect": {
+                "type": "boolean"
+              },
+              "completedAt": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

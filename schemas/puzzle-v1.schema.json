@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matchbox:puzzle:1",
+  "title": "Matchbox synthetic puzzle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "puzzleId",
+    "revision",
+    "datasetVersion",
+    "metricVersion",
+    "scoringVersion",
+    "generatorVersion",
+    "kind",
+    "weightScale",
+    "provenance",
+    "cards",
+    "edges",
+    "edgeTotal",
+    "solution"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "puzzleId": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "datasetVersion": {
+      "$ref": "#/$defs/id"
+    },
+    "metricVersion": {
+      "const": "fixture-v1"
+    },
+    "scoringVersion": {
+      "const": "chance-adjusted-v1"
+    },
+    "generatorVersion": {
+      "const": "hand-authored-v1"
+    },
+    "kind": {
+      "enum": [
+        "practice",
+        "tutorial"
+      ]
+    },
+    "weightScale": {
+      "const": 1
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "rights",
+        "description"
+      ],
+      "properties": {
+        "kind": {
+          "const": "synthetic"
+        },
+        "rights": {
+          "const": "project-authored-fixture"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "conceptId",
+          "label",
+          "imagePath"
+        ],
+        "properties": {
+          "conceptId": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "imagePath": {
+            "type": "string",
+            "pattern": "^demo/assets/[a-z0-9-]+\\.svg$"
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 120,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pair",
+          "weight"
+        ],
+        "properties": {
+          "pair": {
+            "$ref": "#/$defs/pair"
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        }
+      }
+    },
+    "edgeTotal": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120000000000
+    },
+    "solution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pairs",
+        "optimalTotal"
+      ],
+      "properties": {
+        "pairs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/pair"
+          }
+        },
+        "optimalTotal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8000000000
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "pair": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "$ref": "#/$defs/id"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

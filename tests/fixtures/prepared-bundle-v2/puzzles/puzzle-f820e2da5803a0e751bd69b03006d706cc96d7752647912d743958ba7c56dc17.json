@@ -1,0 +1,280 @@
+{
+  "cards": [
+    {
+      "conceptId": "object-04",
+      "imagePath": "assets/837eb1cb531a7f9107d180e1d41b46105b92bb78a1681f922d75d81aa0378307.webp",
+      "label": "object-04"
+    },
+    {
+      "conceptId": "object-08",
+      "imagePath": "assets/9f5103db0dff35e46978489afa9752acff5d41bc7f5883e10244346d80e39b2d.webp",
+      "label": "object-08"
+    },
+    {
+      "conceptId": "object-05",
+      "imagePath": "assets/8f7f515a611f5ac945f2244ed28f9e6e29dfa8992e6cccac4088399912e1cd23.webp",
+      "label": "object-05"
+    },
+    {
+      "conceptId": "object-11",
+      "imagePath": "assets/514c9280b12f75a1818d75cccfaf0c017c8f58ceb3e9d3496cb27ceeff8fff80.webp",
+      "label": "object-11"
+    },
+    {
+      "conceptId": "object-06",
+      "imagePath": "assets/506b9ceaff373a1ccbda24ca063331445c71b4a637deff81800b544fb2638e86.webp",
+      "label": "object-06"
+    },
+    {
+      "conceptId": "object-07",
+      "imagePath": "assets/f49d65fae43d9601ea4d40c985d6e76d5fe8ea25086046237130837576772cdd.webp",
+      "label": "object-07"
+    },
+    {
+      "conceptId": "object-02",
+      "imagePath": "assets/39a8d6ee45f75706b969e0ef582d99e0275310bb448153c874238ca7c57b8a7f.webp",
+      "label": "object-02"
+    },
+    {
+      "conceptId": "object-13",
+      "imagePath": "assets/4bc49fbeb3480d1902057d7fbea27b63c030a12f69bc065e5b57f72033a3d8cd.webp",
+      "label": "object-13"
+    }
+  ],
+  "datasetVersion": "images-0ef2ad4613d365b8f117b1de838cd065742e8e2168fd9e887a3e5da6e02d3250",
+  "edgeTotal": 1941,
+  "edges": [
+    {
+      "pair": [
+        "object-02",
+        "object-04"
+      ],
+      "weight": -356
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-05"
+      ],
+      "weight": -210
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-06"
+      ],
+      "weight": 131
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-07"
+      ],
+      "weight": -471
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-08"
+      ],
+      "weight": 48
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-11"
+      ],
+      "weight": -318
+    },
+    {
+      "pair": [
+        "object-02",
+        "object-13"
+      ],
+      "weight": -161
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-05"
+      ],
+      "weight": -89
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-06"
+      ],
+      "weight": -85
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-07"
+      ],
+      "weight": 1261
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-08"
+      ],
+      "weight": -176
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-11"
+      ],
+      "weight": 1168
+    },
+    {
+      "pair": [
+        "object-04",
+        "object-13"
+      ],
+      "weight": 1135
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-06"
+      ],
+      "weight": -596
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-07"
+      ],
+      "weight": 1184
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-08"
+      ],
+      "weight": -272
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-11"
+      ],
+      "weight": -156
+    },
+    {
+      "pair": [
+        "object-05",
+        "object-13"
+      ],
+      "weight": -806
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-07"
+      ],
+      "weight": -631
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-08"
+      ],
+      "weight": -457
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-11"
+      ],
+      "weight": -954
+    },
+    {
+      "pair": [
+        "object-06",
+        "object-13"
+      ],
+      "weight": 434
+    },
+    {
+      "pair": [
+        "object-07",
+        "object-08"
+      ],
+      "weight": -221
+    },
+    {
+      "pair": [
+        "object-07",
+        "object-11"
+      ],
+      "weight": 1133
+    },
+    {
+      "pair": [
+        "object-07",
+        "object-13"
+      ],
+      "weight": 382
+    },
+    {
+      "pair": [
+        "object-08",
+        "object-11"
+      ],
+      "weight": 733
+    },
+    {
+      "pair": [
+        "object-08",
+        "object-13"
+      ],
+      "weight": -251
+    },
+    {
+      "pair": [
+        "object-11",
+        "object-13"
+      ],
+      "weight": 542
+    }
+  ],
+  "generatorVersion": "candidate-v1",
+  "kind": "practice",
+  "metricVersion": "dot-69a23c7ab9be4938ab1d25d8b1369aebd062deff41ccfd5b4ceac129d2a08535",
+  "provenance": {
+    "candidateId": "975a9cda97901db3b70e7cfdf319500fc312d303a00e04224c59f2775b0122bf",
+    "description": "Prepared candidate; provisional dot-product model, no human-vote interpretation or endorsement. Gameplay review pending.",
+    "kind": "embedding",
+    "rights": "owner-authorized-local",
+    "sourceCatalogSha256": "bfd864211e8645d7a13e741bb34f495f9baa1e55c7d135415ec9b03bd0ff83f9"
+  },
+  "puzzleId": "puzzle-f820e2da5803a0e751bd69b03006d706cc96d7752647912d743958ba7c56dc17",
+  "revision": 1,
+  "schemaVersion": 2,
+  "scoringVersion": "chance-adjusted-v1",
+  "solution": {
+    "optimalTotal": 3183,
+    "pairs": [
+      [
+        "object-02",
+        "object-06"
+      ],
+      [
+        "object-04",
+        "object-13"
+      ],
+      [
+        "object-05",
+        "object-07"
+      ],
+      [
+        "object-08",
+        "object-11"
+      ]
+    ]
+  },
+  "weightScale": 1000
+}

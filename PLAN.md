@@ -5,6 +5,12 @@
 
 This is a sequential implementation plan for Codex, not a request to implement everything at once. Deliver one independently testable milestone at a time. Stop at each review gate and report evidence. The first playable vertical slice deliberately precedes dataset acquisition; the owner can change the interaction before building a large pipeline. No code has been written as part of these documents.
 
+**Implementation status (2026-11-28):** Milestones 0–5 are implemented. The owner confirms recognizable images and reasonable scores, accepting relatively easy perfect scores for this stage. Milestone 6 is complete for the local MVP, with owner-accepted manual-test limitations and an authorized source-only local v0.1.0 commit/tag; see docs/milestone-6.md for evidence and deferred checks. Keep the current metric, scoring, eight-card layout and all 1,854 locally eligible images unchanged. Owner feedback does not constitute a multi-person study or individual review of all 24 boards. Public-release approval remains false. Do not start Milestone 7.
+
+**Post-Milestone 2 owner adjustment:** Default standard boards now have eight cards in two rows of four. Historical 12-card fixtures/results retain their original identities; current practice boards use revision 2. See docs/decisions.md. Milestone 3 was subsequently authorized separately; this adjustment did not itself authorize pipeline work.
+
+**Owner image-policy adjustment (2026-11-27):** Include all 1,854 supplied images in the local eligible pool for now. This supersedes the initial seven content exclusions and the 40-image reviewed-pool restriction. Do not exclude images because they contain people, body parts, branding, identifying text or possible recognition ambiguity. Record this as owner approval for local inclusion, not individual visual inspection. Reconsider image-selection criteria with the owner in Milestone 5, using actual gameplay examples before applying any content exclusions. Public-release approval remains a separate gate; existing file-integrity validation still applies.
+
 ## Milestone overview
 
 | # | Milestone | Depends on | Exit artifact |
@@ -62,7 +68,7 @@ Stages 0–6 constitute the local MVP. A data rights/access blocker does not blo
 
 - Complete reducer actions for undo, cancel selection, reset confirmation, lock-on-submit, replay separation. Add tutorial (8-card) and fixture practice library (at least two standard boards, including a greedy trap). Add rules and credits screens/sections.
 - Implement `ProgressRepository` with validated versioned localStorage and in-memory fallback; stable identity and revision checks; draft resume, first result persistence, idempotent submission, reset confirmation for invalid progress. Keep pending selection and undo transient. Test fixture-only flow without network except localhost.
-- Refine mobile/desktop layout, clear pair markers, explicit pair tray, focus and status messages. Add error states for missing image, malformed bundle and blocked storage. Keep UI minimal and touch-friendly.
+- Refine mobile/desktop layout, clear pair markers, explicit pair tray, focus and status messages. Add error states for missing image, malformed bundle and blocked storage. Keep UI minimal and touch-friendly. Use a distinct color to represent each pair when it has been selected for visual clarity.
 
 **Dependencies:** Milestone 1 accepted. D1/D2/D4 may be revised based on feedback; any scoring change gets new scoring version and fixtures.
 
@@ -76,14 +82,15 @@ Stages 0–6 constitute the local MVP. A data rights/access blocker does not blo
 
 **Deliverables**
 
-- Acquire specific SPoSE-66 embedding and official row mapping from owner-authorized sources; obtain only THINGSplus CC0 archive for game imagery. Inspect actual filenames, format, terms and metadata; write source manifest/checksums and rights records. Do not guess input format. Confirm intended local usage is permitted. Public permission is separate and may remain pending.
-- Implement small explicit import CLI with paths supplied by user. Validate vector shape, IDs, finite nonnegative entries and eligible rows; audit exact join and ten known concept mappings. Record skipped/ambiguous concepts, fail on unknown row mapping. No raw triplet download needed.
-- Optimize photos per architecture, maintain stable catalog and source/derivative hashes; exclude corrupted, unclear or unapproved images. Build local-only allowlist and separate public status. Review initial candidate pool for quality and sensitive content; no need to manually approve all 1,854 for a 10-board prototype.
-- Create credits/provenance documentation; draft request for rights holder if embedding/derivatives permission is unclear. Public status stays unknown until evidence is supplied.
+- Start from the supplied data/object_images_CC0 and data/wrangled_embeddings.csv, not a new download or mandatory SPoSE-66 source. Accept owner-confirmed image copyright clearance, record evidence/provenance and separately establish embedding/mapping/label/derivative rights. The current CSV has unique_id plus 49 signed dimension columns; details/checksum are in docs/local-data.md.
+- Implement a small explicit embedding-profile configuration/adapter for file paths, ID and ordered dimension columns, expected dimensionality, content/mapping hashes, numeric policy and source rights. Load each supported profile into the same concept-ID/vector representation so later embeddings can replace this candidate without rewriting the importer, UI or matching solver. Never silently normalize, clip, pad/truncate or reinterpret a profile.
+- Implement small explicit import CLI with paths supplied by user. Validate profile-declared shape/columns, IDs, finite signed entries for this supplied profile, zero vectors and eligible rows; audit exact join and ten known concept mappings. Record skipped/ambiguous concepts, fail on unknown row mapping. No raw triplet download needed.
+- Optimize photos per architecture and maintain stable catalog and source/derivative hashes. Under the subsequent owner adjustment above, include all supplied images in the local eligible pool; defer content/recognizability exclusions and review-gated pool restrictions until reconsideration in Milestone 5. Keep decoding/integrity checks and separate public approval.
+- Create credits/provenance documentation; draft request for rights holder if embedding/derivatives permission is unclear. Embedding/derivative public status stays unknown until evidence is supplied; retain the already accepted owner image copyright clearance separately.
 
 **Dependencies:** Milestone 0 tooling; user provides accessible authorized files and rights evidence. May start after milestone 1 in parallel with UI refinement, but avoid broad simultaneous changes. OSF access failure or ambiguous rights is a blocker for real-data use, not for fixture tests.
 
-**Tests:** Synthetic input ingestion, mismatched/duplicate IDs, nonfinite/negative/zero values, missing/extra rows, wrong dimensions, unsafe archive path, corrupt image, repeat preprocessing, rights profile enforcement, output references. Local authorized real-data run audits counts, shape, manual mapping spot checks and sampled asset display.
+**Tests:** Synthetic input ingestion, mismatched/duplicate IDs, nonfinite/zero vectors, valid signed coordinates and profile-specific invalid values, missing/extra rows, wrong dimensions, unsafe archive path, corrupt image, repeat preprocessing, rights profile enforcement, output references. Local authorized real-data run audits counts, shape, manual mapping spot checks and sampled asset display.
 
 **Completion:** Reproducible local catalog with stable verified IDs and suitable images, no restricted originals or raw data tracked. Record exact numbers eligible/excluded and any unresolved rights. If permission/data unavailable, deliver validated fixture ingestion and explicitly mark real-data portion blocked. Do not automatically download substitutes or silently invent data.
 
@@ -93,14 +100,14 @@ Stages 0–6 constitute the local MVP. A data rights/access blocker does not blo
 
 **Deliverables**
 
-- Compute raw dot product and integer fixed-point weights as specified. Cache only if helpful; record data/metric hashes. Implement NetworkX maximum-weight perfect matching, exact exhaustive oracle at n≤12, deterministic tie selection and independent score validation. Generate shared golden JSON for cross-language scoring.
+- Compute similarities from the explicitly selected embedding profile (provisional raw dot product, normalization none), using versioned signed quantization and appropriate signed-weight puzzle/progress contracts if needed. Test actual weight signs; do not silently clamp/shift. Switching embedding/configuration must create a new metric identity and puzzle revision/ID, preserving historical results. Cache only by complete embedding/mapping/configuration hashes; record them in provenance. Implement NetworkX maximum-weight perfect matching, exact exhaustive oracle at n≤12, deterministic tie selection and independent score validation. Generate shared golden JSON for cross-language scoring.
 - Implement deterministic candidate generation with seed/config, uniform baseline and neighborhood-based strategy. Diagnostics: greedy total, optimal total, random baseline, runner-up distinct total, tie count, near-optimal fraction and minimum. Reject degenerate/invalid boards; store candidate review manifest.
 - Export validated versioned index, catalog, per-puzzle JSON and assets. Separate local/public profiles; public rejects any unapproved input/derivative. Provide CLI entry points for import, generate, validate and export, with explicit output directories. Local generation should not overwrite previous bundles without intentional request.
-- Generate 50–100 initial candidates per strategy or reduce based on measured runtime; select 20–30 candidates for review. Start at 12-card standard boards, not arbitrary size optimization. Document actual computation time and observed distribution, do not invent calibration results.
+- Generate 50–100 initial candidates per strategy or reduce based on measured runtime; select 20–30 candidates for review. Start at eight-card standard boards, not arbitrary size optimization; retain the existing 12-card oracle regression coverage. Document actual computation time and observed distribution, do not invent calibration results.
 
 **Dependencies:** 3 for actual corpus; 0 for synthetic mathematical work. D3 approved or remains an explicitly versioned experiment. Does not require UI updates to test independently.
 
-**Tests:** Compare NetworkX against exhaustive matching over seeded graphs and all accepted boards at n=12. Counts 3/15/105/945/10,395; tied solutions; invalid graph; all-equal weights; exact random expectation across exhaustive distribution; quantization boundaries and JS-safe integer checks. Golden Python/TS score agreement. Byte-identical export with same seed/config/input hashes and pinned environment; different seed does not promise different unique result but changes provenance. Validate paths/refs, duplicate IDs, content revisions and public allowlist rejection. Audit raw vs quantized top scores on sampled real boards.
+**Tests:** Compare NetworkX against exhaustive matching over seeded graphs and all accepted boards at n=12. Counts 3/15/105/945/10,395; tied solutions; invalid graph; all-equal weights; exact random expectation across exhaustive distribution; quantization boundaries and JS-safe integer checks. Golden Python/TS score agreement. Byte-identical export with same seed/config/input hashes and pinned environment; different seed does not promise different unique result but changes provenance. Validate paths/refs, duplicate IDs, content revisions and public allowlist rejection. Audit raw vs quantized top scores on sampled real boards. Test two profiles with different dimensions/signed coordinates, profile mismatch, changed source hash and model isolation of caches/bundles/results; include signed weights and negative optima in any new real-data contract.
 
 **Completion:** One CLI workflow creates a deterministic, verified bundle loadable by browser without Python at runtime. Diagnostics are understandable, and all accepted boards have positive score denominator and verified optimum. No need for GPU, VLM or paid service.
 
@@ -108,8 +115,11 @@ Stages 0–6 constitute the local MVP. A data rights/access blocker does not blo
 
 **Goal:** Play Matchbox with the actual intended representations and images.
 
+**Owner sequencing instruction (2026-11-28, followed by positive owner validation):** Make the real puzzles fully playable with actual similarity scoring first; the owner will validate afterward. Deliver the playable integration and automated mathematical/browser verification now. Keep all 24 candidates available without content exclusions. Do not invent manual playtest findings or declare the subjective validation gate complete.
+
 **Deliverables**
 
+- Reconsider image-selection criteria with the owner after inspecting actual gameplay examples. People, body parts, branding or identifying text are not automatic reasons for exclusion. Evaluate whether any specific image creates a recognition or gameplay problem, propose concrete criteria and obtain owner agreement before restoring content exclusions. Until then, retain all supplied images in the local eligible pool, including the seven initially excluded and those not individually inspected.
 - Manually review 20–30 candidate boards from milestone 4 and select at least 10 with adequate photo recognition and plausible model relationships. Include easier and more ambiguous boards, at least one verified greedy trap. Record why rejected/retained; avoid harmful or rights-uncertain imagery.
 - Integrate generated local bundle through same repository adapter (explicit local data mode); retain standalone fixture mode. Display accurate data version/credits. Implement no new scoring in React.
 - Run small informal playtest per SPEC §7. Gather comprehension, time, perceived fairness, rearrangement and replay interest manually with consent to feedback. No participant IDs, tracking, or formal research claims. If a player reports an odd score, inspect actual edges and mapping rather than hand-editing an answer.
@@ -119,7 +129,7 @@ Stages 0–6 constitute the local MVP. A data rights/access blocker does not blo
 
 **Tests:** Validate every exported board; compare displayed score to oracle for sample complete arrangements; load each board and ensure image paths resolve, no missing image in reviewed library. E2E real-bundle smoke locally, no external runtime requests. Verify fixture CI still independent. Manual test phone/tablet/desktop and low network/no internet after local server starts.
 
-**Completion:** ≥10 reviewed, playable real-data boards with documented metrics and rights status; user can launch local game, finish, replay and see actual SPoSE model output. Playtest notes and owner decision on whether core game is compelling. If insufficient access or permission, mark real-data MVP blocked and keep fixture prototype ready; no claim of validated gameplay.
+**Completion:** ≥10 reviewed, playable real-data boards with documented metrics and rights status; user can launch local game, finish, replay and see output from the explicitly selected embedding/metric profile. Playtest notes and owner decision on whether core game is compelling. If insufficient access or permission, mark real-data MVP blocked and keep fixture prototype ready; no claim of validated gameplay.
 
 ## Milestone 6 — Hardening and local release
 
@@ -162,7 +172,7 @@ Stages 0–6 constitute the local MVP. A data rights/access blocker does not blo
 | `python -m pytest pipeline/tests` | Python pipeline tests in documented venv |
 | `python -m matchbox_data ...` | Offline CLI; exact subcommands/flags documented when delivered; package installed via documented editable install |
 
-Commands are planned interfaces, not existing code. Implement and document real invocations at each milestone. Keep pipeline tests runnable with no licensed inputs. CI should run applicable fixture checks; real-data tests and browser installation instructions are explicit. Avoid claiming a command works until run.
+Milestone 0 implements the npm commands and offline Python package setup; see README for exact prerequisites and invocations. Build before `npm run test:e2e`, which tests production preview. The Python CLI now supports `import`, `generate`, `validate` and `export` as documented in README, plus help/version. Real public export remains blocked by owner approval; fixture checks need no licensed inputs. Keep pipeline tests runnable with no licensed inputs. CI should run applicable fixture checks; real-data tests and browser installation instructions are explicit. Avoid claiming a command works until run.
 
 ## Completion report for every milestone
 

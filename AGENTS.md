@@ -2,7 +2,7 @@
 
 ## Project context
 
-Matchbox is a local-first image-pairing puzzle. The player creates a perfect matching to maximize total object similarity; SPoSE-66 is the provisional real-data metric. The initial goal is validating fun, not shipping a large platform. This is a working name, not a cleared trademark.
+Matchbox is a local-first image-pairing puzzle. The player creates a perfect matching to maximize total object similarity; the current owner-supplied real-data candidate is data/wrangled_embeddings.csv (49 dimensions). Embeddings must be interchangeable through explicit offline profiles; SPoSE-66 is background/optional, not a required input. See docs/local-data.md. The initial goal is validating fun, not shipping a large platform. This is a working name, not a cleared trademark.
 
 Read `SPEC.md` for product rules, `ARCHITECTURE.md` for technical contracts, and `PLAN.md` for milestone order and completion gates. These are review drafts until the owner ratifies the provisional decisions; do not treat future features as authorized work. If instructions conflict or a consequential product/rights decision is unresolved, flag it and proceed only with independent, reversible fixture work. Record approved changes in docs/decisions.md and update affected specifications.
 
@@ -17,6 +17,7 @@ Read `SPEC.md` for product rules, `ARCHITECTURE.md` for technical contracts, and
 - React + strict TypeScript + Vite, CSS Modules/Grid; native buttons. Use a pure reducer for game transitions. No global state library, backend, DB, accounts, cloud SDK, paid inference or routing framework for MVP without explicit approval.
 - Domain code has no UI/browser/I/O/time/random dependencies. Components render state and dispatch intent. Static puzzle access and localStorage access go through narrow repositories; validate external inputs. Inject clocks and randomness at boundaries where needed.
 - Python is offline only: NumPy, NetworkX, Pillow and small CLI. Use integer weights and maintained matching solver; do not reimplement Blossom. Browser gets versioned, minimal puzzle data; no embedding or full catalog matrix at runtime.
+- Load embeddings through explicit offline profiles with declared ID/dimension columns, expected shape, source hashes, mapping, similarity/normalization/quantization and rights. Accept finite signed coordinates for the supplied 49-D file; do not hard-code 35/49/66 dimensions or silently clamp/normalize inputs. Model changes require new metric and puzzle/result identities; see docs/local-data.md for signed-weight versioning requirements.
 - Keep JSON Schema contracts, TS types and Python export consistent. Use canonical unordered pairs and stable concept IDs. Version dataset, metric, scoring, puzzle revision, schema and generator separately. Never silently reinterpret an existing puzzle or result.
 
 ## Gameplay correctness
@@ -28,9 +29,10 @@ Read `SPEC.md` for product rules, `ARCHITECTURE.md` for technical contracts, and
 
 ## Data and release safety
 
-- Never use or distribute original academically restricted THINGS photos in the game without specific permission. Prefer exact THINGSplus CC0 alternative archive, with asset-level review and provenance. CC0 does not remove third-party rights.
-- SPoSE embedding, mappings, metadata and derived weights have separate rights. Do not assume open access, paper/code license or noncommercial purpose grants permission. If unknown, stop public export; local use also requires applicable permission. Do not bypass access restrictions or copy lab/participant data.
-- Keep `data/raw`, `data/work`, private evidence and `public/generated` ignored. Fixtures must be self-authored or clearly redistributable. Use explicit public allowlist and clean build staging; remember Vite includes files under `public` even if gitignored. Never publish local builds blindly.
+- The owner has verified the copyright of data/object_images_CC0 for all uses, including commercial. Record and accept that image clearance; retain asset provenance/quality review and public-release approval as separate tasks. Do not confuse these supplied images with restricted original THINGS photos, which still require specific permission.
+- The owner supplied THINGS-data CC BY 4.0 evidence for data/wrangled_embeddings.csv, its CSV mapping/labels and derivatives; see data/provenance/THINGS-data-license.md and rights-v1.json. Retain attribution, license link and change notices. Public-release approval is still false. Replacement files require their own evidence.
+- Embedding files, mappings, metadata and derived weights have separate rights; the image clearance does not establish these permissions. Do not assume open access, paper/code license or noncommercial purpose grants permission. If unknown, stop public export; local use also requires applicable permission. Do not bypass access restrictions or copy lab/participant data.
+- Keep `data/raw`, `data/work`, supplied image/embedding source paths, private evidence and `public/generated` ignored. Fixtures must be self-authored or clearly redistributable. Use explicit public allowlist and clean build staging; remember Vite includes files under `public` even if gitignored. Never publish local builds blindly.
 - Maintain source URLs, licenses/evidence, checksums, transformations, credits, review statuses. Public release must fail on unknown/rejected/local-only artifacts, missing assets, unresolved derivative rights or no owner approval. Never add telemetry or research collection by default.
 
 ## Testing and code quality

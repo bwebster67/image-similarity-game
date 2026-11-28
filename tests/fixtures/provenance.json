@@ -1,0 +1,110 @@
+{
+  "rights": "project-authored-fixture",
+  "author": "Matchbox project (original Codex-authored fixtures, 2026-11-27)",
+  "source": "repository-local original drawings and synthetic numbers; no upstream material",
+  "transformations": "SVG line drawings and directly authored integer weights; no downloaded or transformed source data",
+  "randomness": "none; fixed hand-authored payloads",
+  "publicReleaseApproved": false,
+  "files": [
+    {
+      "path": "public/demo/standard-v1.json",
+      "sha256": "2ac886b0d90eb9b680e10240a42a66a7f707b454ab9117286611fc5c06c22e4d"
+    },
+    {
+      "path": "public/demo/assets/apple.svg",
+      "sha256": "764cae0a432cf86f59fd1a14115eca6321fbf6265c86fdf7a1b7ee082ea52624"
+    },
+    {
+      "path": "public/demo/assets/banana.svg",
+      "sha256": "2d6fb3ae82cc1c1cad14c49bb6e451cfa81e56c8cacd871248610e71771f10fe"
+    },
+    {
+      "path": "public/demo/assets/boot.svg",
+      "sha256": "f32c3c273295acf0b5f0ed3ae8a449789f2e1d4c082963580380840ea4a4c2df"
+    },
+    {
+      "path": "public/demo/assets/bottle.svg",
+      "sha256": "55ac3e646156e64c22d0a13a966d7152fd38679b4fe23f0282539de39805b4ca"
+    },
+    {
+      "path": "public/demo/assets/glass.svg",
+      "sha256": "50ca573b8cc05714ee9a6bb6f21e734f20a118bc61a99a8ee87f819c444fa756"
+    },
+    {
+      "path": "public/demo/assets/lemon.svg",
+      "sha256": "5c56ec1811acd961d7af2b2a1b2c81287de854061699f9825e9f28a2a5f06f08"
+    },
+    {
+      "path": "public/demo/assets/mitten.svg",
+      "sha256": "c9bbd553d0b043af2778deac881ac292324b4b874b816b955a62030686ae1f80"
+    },
+    {
+      "path": "public/demo/assets/mug.svg",
+      "sha256": "00c2c05c9ab35134d1275d9747ab4a7cd7ffb61b45004416e8611f554b458799"
+    },
+    {
+      "path": "public/demo/assets/pear.svg",
+      "sha256": "831c9ac0c251171bee82431f068d0fdff51d886bdf3014e39efd71845dc5dbcb"
+    },
+    {
+      "path": "public/demo/assets/scarf.svg",
+      "sha256": "bbf3f4a44b93c6eab888ace57948247f893bb331d63dc0b061331151f92e98df"
+    },
+    {
+      "path": "public/demo/assets/sneaker.svg",
+      "sha256": "aecf459d0e3df431ab7e28f4120678ac766feb85037d47e70b2425bcc8b87eec"
+    },
+    {
+      "path": "public/demo/assets/teapot.svg",
+      "sha256": "fc2c30396142ffa1e45a3846cdcd56d3c30ce21fb573ec1e9458be6396c2ae19"
+    },
+    {
+      "path": "tests/fixtures/golden-v1.json",
+      "sha256": "fbbe3ca25f72e19316114c8d29b93411223aa23bf1c403a4e6c2bc81ede8b348"
+    },
+    {
+      "path": "tests/fixtures/tied-v1.json",
+      "sha256": "f33c845df2e6142704350524db5ba69ded35c04d4801283d19ccb89f65490300"
+    },
+    {
+      "path": "tests/fixtures/degenerate-v1.json",
+      "sha256": "1689c95607e7eec200bd09bd30f703c25b57c1c3857d256962dbe88e82b1b446"
+    },
+    {
+      "path": "tests/fixtures/score-vectors.json",
+      "sha256": "5612b154bae159320c88c610e9b3ced7651b50d7b4ac386197ad6b790b360a1d"
+    },
+    {
+      "path": "public/demo/index-v1.json",
+      "sha256": "c0a1a6fd351e1512d86b2f33c9e984f361b0ec4474354ce0d1f0e0f55ae10108"
+    },
+    {
+      "path": "public/demo/tutorial-v1.json",
+      "sha256": "00e7385390a81f9e80cee351e36fdb26229ac7c7198b1a3582fff7579558e4e8"
+    },
+    {
+      "path": "public/demo/ties-v1.json",
+      "sha256": "299189e92b79c0eb2936b4ea0bb0b5c76f3c068021fc688b4501094e8cc98ac3"
+    },
+    {
+      "path": "tests/fixtures/progress-draft-v1.json",
+      "sha256": "03f60b9097f45f5c4872883b6b3bfdbf144176e7ea1d448e0c1abca80cefdb27"
+    },
+    {
+      "path": "tests/fixtures/progress-completed-v1.json",
+      "sha256": "dd00962f8e7c567c24d061007af34186a86d1fdd3130fa9111dc035f085b1a81"
+    },
+    {
+      "path": "public/demo/index-v2.json",
+      "sha256": "73d96d0d36666b7662d20215a405c8931f59ff0dbb7f80bbe8ee38a049a4d225"
+    },
+    {
+      "path": "public/demo/standard-v2.json",
+      "sha256": "bcbe65e64296dfcab4f44d4b35cb8f391326452ed5d345625f2a983f501ed572"
+    },
+    {
+      "path": "public/demo/ties-v2.json",
+      "sha256": "9a5c6150e81fb77920e85eb6235dcaedd5d59ea44d26406aa5e989d4215718cb"
+    }
+  ]
+}

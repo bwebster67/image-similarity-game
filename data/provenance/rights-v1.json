@@ -1,0 +1,69 @@
+{
+  "derivedWeights": {
+    "allowDerivatives": true,
+    "allowLocalUse": true,
+    "allowRedistribution": true,
+    "attribution": "Martin N. Hebart, Oliver Contier, Lina Teichmann, Adam H. Rockter, Charles Y. Zheng, Alexis Kidder, Anna Corriveau, Maryam Vaziri-Pashkam, and Chris I. Baker; THINGS-data: A multimodal collection of large-scale datasets for investigating object representations in brain and behavior. Names reproduced from owner-supplied license.",
+    "evidence": "data/provenance/THINGS-data-license.md; owner associated this license with the replacement CSV in conversation on 2026-11-27.",
+    "license": "CC-BY-4.0; https://creativecommons.org/licenses/by/4.0/",
+    "reviewDate": "2026-11-27",
+    "reviewer": "Owner supplied license; recorded by Codex",
+    "rightsId": "owner-things-data-ccby4-derivedweights-v1",
+    "source": "Owner-supplied data/wrangled_embeddings.csv; paper context https://doi.org/10.7554/eLife.82580; exact upstream file URL not supplied.",
+    "status": "approved"
+  },
+  "dimensionLabels": {
+    "allowDerivatives": true,
+    "allowLocalUse": true,
+    "allowRedistribution": true,
+    "attribution": "Martin N. Hebart, Oliver Contier, Lina Teichmann, Adam H. Rockter, Charles Y. Zheng, Alexis Kidder, Anna Corriveau, Maryam Vaziri-Pashkam, and Chris I. Baker; THINGS-data: A multimodal collection of large-scale datasets for investigating object representations in brain and behavior. Names reproduced from owner-supplied license.",
+    "evidence": "data/provenance/THINGS-data-license.md; owner associated this license with the replacement CSV in conversation on 2026-11-27.",
+    "license": "CC-BY-4.0; https://creativecommons.org/licenses/by/4.0/",
+    "reviewDate": "2026-11-27",
+    "reviewer": "Owner supplied license; recorded by Codex",
+    "rightsId": "owner-things-data-ccby4-dimensionlabels-v1",
+    "source": "Owner-supplied data/wrangled_embeddings.csv; paper context https://doi.org/10.7554/eLife.82580; exact upstream file URL not supplied.",
+    "status": "approved"
+  },
+  "embedding": {
+    "allowDerivatives": true,
+    "allowLocalUse": true,
+    "allowRedistribution": true,
+    "attribution": "Martin N. Hebart, Oliver Contier, Lina Teichmann, Adam H. Rockter, Charles Y. Zheng, Alexis Kidder, Anna Corriveau, Maryam Vaziri-Pashkam, and Chris I. Baker; THINGS-data: A multimodal collection of large-scale datasets for investigating object representations in brain and behavior. Names reproduced from owner-supplied license.",
+    "evidence": "data/provenance/THINGS-data-license.md; owner associated this license with the replacement CSV in conversation on 2026-11-27.",
+    "license": "CC-BY-4.0; https://creativecommons.org/licenses/by/4.0/",
+    "reviewDate": "2026-11-27",
+    "reviewer": "Owner supplied license; recorded by Codex",
+    "rightsId": "owner-things-data-ccby4-embedding-v1",
+    "source": "Owner-supplied data/wrangled_embeddings.csv; paper context https://doi.org/10.7554/eLife.82580; exact upstream file URL not supplied.",
+    "status": "approved"
+  },
+  "images": {
+    "allowDerivatives": true,
+    "allowLocalUse": true,
+    "allowRedistribution": true,
+    "attribution": "Owner-supplied CC0 collection; no endorsement implied.",
+    "evidence": "Owner confirmation in conversation on 2026-11-27; distinct from restricted THINGS reference images.",
+    "license": "CC0-1.0; owner confirmed copyright clearance for all uses including commercial.",
+    "reviewDate": "2026-11-27",
+    "reviewer": "Owner supplied license; recorded by Codex",
+    "rightsId": "owner-object-images-cc0-v1",
+    "source": "Owner-supplied data/object_images_CC0; exact upstream archive URL/version not supplied.",
+    "status": "approved"
+  },
+  "mapping": {
+    "allowDerivatives": true,
+    "allowLocalUse": true,
+    "allowRedistribution": true,
+    "attribution": "Martin N. Hebart, Oliver Contier, Lina Teichmann, Adam H. Rockter, Charles Y. Zheng, Alexis Kidder, Anna Corriveau, Maryam Vaziri-Pashkam, and Chris I. Baker; THINGS-data: A multimodal collection of large-scale datasets for investigating object representations in brain and behavior. Names reproduced from owner-supplied license.",
+    "evidence": "data/provenance/THINGS-data-license.md; owner associated this license with the replacement CSV in conversation on 2026-11-27.",
+    "license": "CC-BY-4.0; https://creativecommons.org/licenses/by/4.0/",
+    "reviewDate": "2026-11-27",
+    "reviewer": "Owner supplied license; recorded by Codex",
+    "rightsId": "owner-things-data-ccby4-mapping-v1",
+    "source": "Owner-supplied data/wrangled_embeddings.csv; paper context https://doi.org/10.7554/eLife.82580; exact upstream file URL not supplied.",
+    "status": "approved"
+  },
+  "ownerPublicReleaseApproved": false,
+  "schemaVersion": 1
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assetSha256s": {
+      "items": {
+        "pattern": "^[a-f0-9]{64}$",
+        "type": "string"
+      },
+      "maxItems": 360,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "batchId": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "candidateIds": {
+      "items": {
+        "pattern": "^[a-f0-9]{64}$",
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "ownerApproved": {
+      "const": true
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceCatalogSha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sourceCatalogSha256",
+    "batchId",
+    "ownerApproved",
+    "candidateIds",
+    "assetSha256s"
+  ],
+  "type": "object"
+}
