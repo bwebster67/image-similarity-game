@@ -4,7 +4,7 @@ This checklist covers Milestone 6 only. The local real-data build is not approve
 
 ## Reproduce a fixture build
 
-Use Node 24.22.3/npm 10.7.0 and Python 3.12.6; see README for platform-specific environment commands. In a clean source checkout:
+Use Node 24.22.3/npm 10.7.0 or Node 26.14.0/npm 11.21.3, and Python 3.12.6; see README for platform-specific environment commands. In a clean source checkout:
 
 ```powershell
 npm ci

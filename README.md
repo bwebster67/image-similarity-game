@@ -6,7 +6,7 @@ Read [AGENTS.md](AGENTS.md), [SPEC.md](SPEC.md), [ARCHITECTURE.md](ARCHITECTURE.
 
 ## Prerequisites
 
-- Node **24.22.3** (also in `.nvmrc`); npm **10.7.0** verified. Node 24 is required by the project engines; other supported npm 10–12 versions are allowed. The machine's original Node 20.15.1 is insufficient. Install/select Node 24 before running npm. Verify `node --version` and `npm --version`.
+- Node **24.22.3–24.x** or **26.14.0–26.x**, with npm **10–12**. The reproducible default in `.nvmrc` remains 24.22.3; Node 26.14.0 with npm 11.21.3 is also supported. Node 20 is insufficient. Verify `node --version` and `npm --version`; strict engine checking remains enabled.
 - Python **3.12.6** (also in `.python-version`), venv and pip. Python dependencies are pinned in `pipeline/requirements-dev.txt`, resolved on Windows x64; fixture CI targets Linux with the same Python. No Docker or credentials needed.
 - First-time dependency/browser installation needs internet. Tests use no licensed data or remote runtime services.
 
@@ -14,7 +14,7 @@ Current primary versions: React 19.3.1, TypeScript 5.9.3, Vite 8.4.0, ESLint 10.
 
 ## Setup and run
 
-From the repository root, with Node 24 selected:
+From the repository root, with a supported Node version selected:
 
 ```powershell
 npm ci
@@ -29,7 +29,7 @@ Open `http://127.0.0.1:5173`. Dev and preview bind to localhost on fixed port 51
 
 On Linux/macOS use `.venv/bin/python` in place of `.venv/Scripts/python.exe`. On Linux install Chromium prerequisites with `npx playwright install --with-deps chromium webkit` (may need OS package permissions). Alternatively activate the venv (`.venv/Scripts/Activate.ps1` on PowerShell or `source .venv/bin/activate` on POSIX), then use `python` for all Python commands below. Activation is optional.
 
-For this Codex session, Node 24 was already bundled at `C:/Users/bwebs/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`. The existing system `npm.cmd` explicitly invokes its adjacent Node 20 even if PATH changes. Verification therefore prepended the bundled Node directory to PATH and invoked that Node with `C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js`. A normal Node 24 installation with its matching npm does not need this workaround.
+During the original Milestone 6 verification, Node 24 was bundled at `C:/Users/bwebs/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe`. At that time the system `npm.cmd` invoked its adjacent Node 20 even if PATH changed. That verification therefore prepended the bundled Node directory to PATH and invoked that Node with `C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js`. A normal supported Node installation with its matching npm does not need this workaround; the current Node 26.14.0/npm 11.21.3 installation runs npm directly.
 
 ## Verification commands
 
@@ -117,7 +117,7 @@ See [the Milestone 4 report](docs/milestone-4.md) for measured results, identiti
 
 The existing app at **http://127.0.0.1:5173/** now opens the real library automatically. If you already have it open, refresh. You can also use **http://127.0.0.1:5173/?mode=real**. Click Play for the first real board, or open any of the 24 named puzzles. The eight-card drawing tutorial is optional. The Synthetic demo link (or ?mode=fixture) keeps the original standalone mechanics library available.
 
-To install/reinstall a generated minimal bundle in another local checkout, with Node 24 and the Python venv installed:
+To install/reinstall a generated minimal bundle in another local checkout, with a supported Node version and the Python venv installed:
 
 ```powershell
 npm run stage:local -- data/work/bundles/wrangled-review-final-v1
