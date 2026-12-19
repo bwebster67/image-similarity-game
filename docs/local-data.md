@@ -51,3 +51,9 @@ Final private generations: data/work/generation/wrangled-candidates-final-v1 and
 ## Milestone 5 playable library
 
 The unchanged minimal 24-board M4 bundle is staged under ignored public/generated/bundle-95afc5d5f61d7667b73ef8b0ecd1f44c7d27bb02815ffadb437de0ccd196fad9, with local.json selecting it. The app at http://127.0.0.1:5173/ now opens real photos automatically; ?mode=fixture retains the original demo. Model weights are displayed at scale 1000 to three decimals; score calculations and puzzle/progress identities are unchanged. Credits use the bundle's actual attribution/license/change records. No images or boards were excluded; owner gameplay validation remains pending. See docs/milestone-5.md and README for commands and actual verification.
+
+## Selected dimension metadata in Milestone 6A
+
+The current source labels and derivatives have recorded CC BY 4.0 evidence; retain the existing attribution, license link and change notices. Dimension names are supplied metadata, not verified causal explanations or guarantees of shared trait presence. Future profiles need their own rights and an explicitly supported explanation metric.
+
+The offline exporter may now include up to three positive raw dimension products for each representative optimal pair, with selected labels and signed-coordinate qualifications, in versioned minimal sidecars. Complete dimension lists and source coordinates stay offline. This changes bundle identity only; it does not change model weights or reinterpret saved results. Public owner approval remains false. See README for the enriched export and source-recomputation commands.

@@ -1,0 +1,115 @@
+.study { overflow-x: clip; width: 100%; padding: 28px 3vw; text-align: center; }
+.study > * { max-width: 34rem; margin-inline: auto; }
+.study[data-round] { overflow: visible; }
+.study[data-round] .caption { min-height: 64px; }
+.study[data-round="2"] .box { background: #edaf21; }
+.study[data-round="3"] .box { background: #414920; }
+@media (max-width: 610px) {
+  .study[data-round] { padding-top: 120px; }
+  .study[data-round] .stage { height: min(121vw, 48svh); }
+  .study[data-round] .actions button { padding-inline: 6px; }
+}
+.actions { display: grid; align-items: center; }
+.actions > * { grid-area: 1 / 1; }
+.actions [inert] { visibility: hidden; }
+.caption { display: grid; align-items: center; }
+.caption > * { grid-area: 1 / 1; }
+.caption [inert] { visibility: hidden; }
+.reveal { animation: score .24s .36s backwards; }
+@keyframes score { from { opacity: 0; transform: translateY(6px); } }
+.study small { display: block; margin-top: 20px; }
+.study h2 { font-size: 1.35rem; margin: 12px 0; }
+.study label { display: flex; gap: 15px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 15px; }
+.study input { accent-color: var(--olive); width: 45%; min-height: 44px; }
+.stage {
+  height: min(133vw, clamp(310px, 56svh, 500px));
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  position: relative;
+}
+.box {
+  height: 78%;
+  min-height: 0;
+  aspect-ratio: 180 / 326;
+  align-self: start;
+  position: relative;
+  background: #d94918;
+  box-shadow: 0 2px #723515, 0 5px #ba8756, 0 7px #7c512f, 3px 10px 7px #5137164a, 7px 18px 25px #48240032;
+}
+.box > div:first-child {
+  width: 100%; margin: 0; transform: none; box-shadow: none; animation: none;
+  grid-area: auto;
+}
+.strip {
+  position: absolute;
+  inset: 85% 0 -25%;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.strip:active { cursor: grabbing; }
+.study[data-round] .box:has(canvas) { background:none; box-shadow:none; }
+.box:has(canvas) .strip::before { display:none; }
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 0 4% 70%;
+  background: var(--grain), radial-gradient(#bc8050 1px, transparent 1.6px) 0 0 / 6px 6px, #49291d;
+  border: 1px solid #ffb060;
+}
+/* Same horizontal span as the sleeve. The SVG head sits at 225/360,
+   and the striker centre is 91% down the 78%-height sleeve. */
+.carrier {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: calc(.78 * 180 / 326);
+  pointer-events: none;
+}
+.fire { position: absolute; height: 100%; width: 160%; left: -30%; top: 0; overflow: visible; }
+.wood { filter: drop-shadow(2px 3px 2px #40200d66); }
+.stage[data-phase=ready] .carrier {
+  transform: translate(var(--strike-x), 8.48%);
+}
+.stage[data-phase=ready] .wood { transform: rotate(-30deg) scale(.71); }
+.stage[data-sweeping=true] .carrier { transition: transform .18s ease-in; }
+.stage:not([data-phase=ready]) .box { opacity: 0; pointer-events: none; }
+.stage[data-phase=lit] .box { animation: exit .47s .06s ease-in backwards; }
+.stage[data-phase=lit] .carrier { animation: lift .56s .05s cubic-bezier(.28,.68,.28,1) backwards; }
+.stage[data-phase=lit] .wood { animation: straighten .52s .05s ease-out backwards; }
+.ignition { animation: ignite .42s ease-out; }
+@keyframes exit {
+  from { opacity: 1; transform: none; }
+  55% { opacity: 1; }
+  to { opacity: 0; transform: translateX(min(-205%, -58vw)) rotate(-9deg); }
+}
+@keyframes lift {
+  from { transform: translate(var(--strike-x), 8.48%); }
+  72% { transform: translate(0, -1.6%); }
+  to { transform: none; }
+}
+@keyframes straighten {
+  from { transform: rotate(-30deg) scale(.71); }
+  78% { transform: rotate(2deg) scale(1); }
+  to { transform: none; }
+}
+@keyframes ignite {
+  from { transform: scale(.05); }
+  65% { transform: scale(1.06); }
+  to { transform: none; }
+}
+.study h2:focus { outline: none; }
+.flame { animation: sway 1.15s ease-in-out infinite alternate; }
+.curl { animation: curl .76s ease-in-out infinite alternate; }
+.curl + .curl { animation-delay: -.65s; }
+.core { animation: sway .58s ease-in-out infinite alternate-reverse; }
+.ember { animation: rise 1.5s ease-out infinite; }
+.spark { opacity: 0; animation: catch .24s ease-out; }
+@keyframes sway { from { transform: skewX(-3deg); } to { transform: skewX(3deg); } }
+@keyframes curl { from { transform: scale(.91,.86) skewX(-3deg); } to { transform: scale(1,1) skewX(4deg); } }
+@keyframes rise { from { transform: translateY(0); opacity: 0; } 35% { opacity: 1; } to { transform: translateY(-58px); opacity: 0; } }
+@keyframes catch { from { opacity: 1; transform: scale(.1); } to { opacity: 0; transform: scale(1.4); } }
+.stage[data-phase=instant] * { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .study .stage[data-phase] *, .reveal { animation: none; transition: none; }
+}

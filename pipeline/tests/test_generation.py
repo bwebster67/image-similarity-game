@@ -51,6 +51,15 @@ def test_generate_export_reproducible_minimal_and_model_bound(corpus):
     index=export_bundle(paths['output']/'catalog.json',generation,out)
     assert export_bundle(paths['output']/'catalog.json',repeat,other)==index
     assert validate_bundle(out)==index
+    assert index['schemaVersion']==3
+    assert validate_bundle(out,source_catalog=paths['output']/'catalog.json')==index
+    # Explanations enrich the bundle, never the immutable puzzle/scoring payload.
+    weights=np.load(generation/'weights.npy',allow_pickle=False)
+    candidates={candidate['candidateId']:candidate for candidate in batch['candidates']}
+    for entry in index['puzzles']:
+        puzzle=read_object(out/entry['path'])
+        assert puzzle==make_puzzle(candidates[puzzle['provenance']['candidateId']],batch,catalog,weights,'local')
+        assert (out/entry['explanationPath']).is_file()
     for file in out.rglob('*'):
         if file.is_file(): assert file.read_bytes()==(other/file.relative_to(out)).read_bytes()
     assert not list(out.rglob('*.npy')) and not list(out.rglob('*.csv'))
@@ -166,6 +175,52 @@ def test_python_generated_shared_signed_goldens_are_current():
 
 def test_shared_minimal_bundle_is_valid():
     validate_bundle(Path('tests/fixtures/prepared-bundle-v2'))
+    validate_bundle(Path('tests/fixtures/prepared-bundle-v3'))
+
+
+@pytest.mark.parametrize('case',['missing','checksum','coverage','source'])
+def test_explanation_bundle_corruption_fails(corpus,case):
+    paths,_,_,config_path,generation,_,_=corpus
+    generate(paths['output']/'catalog.json',config_path,generation)
+    out=generation.with_name('bundle')
+    index=export_bundle(paths['output']/'catalog.json',generation,out)
+    path=out/index['puzzles'][0]['explanationPath']
+    if case=='missing': path.unlink()
+    else:
+        value=read_object(path)
+        if case=='checksum': value['pairs'][0]['dimensions'][0]['label']='Changed'
+        elif case=='coverage': value['pairs'].pop()
+        else: value['sourceCatalogSha256']='0'*64
+        write_json(path,value)
+    with pytest.raises((ImportFailure,OSError)):
+        validate_bundle(out)
+
+
+def test_source_validation_recomputes_even_consistently_rehashed_explanations(corpus):
+    paths,_,_,config_path,generation,_,_=corpus
+    catalog_path=paths['output']/'catalog.json'
+    generate(catalog_path,config_path,generation)
+    out=generation.with_name('bundle')
+    index=export_bundle(catalog_path,generation,out)
+    entry=index['puzzles'][0]
+    path=out/entry['explanationPath']
+    explanation=read_object(path)
+    explanation['pairs'][0]['dimensions'][0]['contribution']+=0.125
+    write_json(path,explanation)
+    entry['explanationSha256']=file_digest(path)
+    provenance=read_object(out/'provenance.json')
+    provenance['explanationHashes'][0]['sha256']=entry['explanationSha256']
+    write_json(out/'provenance.json',provenance)
+    index['bundleId']='bundle-'+digest(canonical_bytes(provenance))
+    write_json(out/'index.json',index)
+    catalog=read_object(out/'catalog.json');catalog['bundleId']=index['bundleId'];write_json(out/'catalog.json',catalog)
+    manifest=read_object(out/'manifest.json');manifest['bundleId']=index['bundleId']
+    for file in manifest['files']:
+        file['sha256']=file_digest(out/file['path']);file['bytes']=(out/file['path']).stat().st_size
+    write_json(out/'manifest.json',manifest)
+    validate_bundle(out)
+    with pytest.raises(ImportFailure,match='do not reproduce'):
+        validate_bundle(out,source_catalog=catalog_path)
 
 
 def test_staging_inherits_permissions_and_cleans_failed_outputs(tmp_path):

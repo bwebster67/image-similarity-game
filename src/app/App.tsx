@@ -99,7 +99,7 @@ export function App({ repository = fixtureRepository, progressRepository, dataIn
       const position = practices.findIndex((candidate) => candidate.entry.puzzleId === item.entry.puzzleId)
       const next = item.entry.kind === 'tutorial' ? practices[0] : practices[position + 1]
       gameContent = <GameSession key={`${item.entry.puzzleId}:${item.entry.revision}:${view.serial}:${view.replay}`} puzzle={item.puzzle} title={item.entry.title}
-        initial={initial} replay={view.replay} progress={progress} onLibrary={goLibrary} onStorageWarning={setWarning}
+        initial={initial} replay={view.replay} progress={progress} repository={repository} onLibrary={goLibrary} onStorageWarning={setWarning}
         onReplay={() => open(item, true)} onNext={next ? () => open(next) : null}
         onSkip={item.entry.kind === 'tutorial' && !view.replay ? () => { const first = practices[0]; if (first) open(first); else goLibrary() } : null} />
     }

@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "algorithmVersion": {
+      "const": "positive-dot-top3-v1"
+    },
+    "puzzleId": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$"
+    },
+    "revision": {
+      "const": 1
+    },
+    "metricVersion": {
+      "type": "string",
+      "pattern": "^dot-[a-f0-9]{64}$"
+    },
+    "sourceCatalogSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "pairs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pair": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "dimensions": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "dimensionId": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "contribution": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "bothNegative": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "dimensionId",
+                "label",
+                "contribution",
+                "bothNegative"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pair",
+          "dimensions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "algorithmVersion",
+    "puzzleId",
+    "revision",
+    "metricVersion",
+    "sourceCatalogSha256",
+    "pairs"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

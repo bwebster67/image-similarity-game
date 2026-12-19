@@ -14,7 +14,8 @@ function schema(path: string): object {
 }
 const indexValue: unknown = JSON.parse(readFileSync(join(root, 'index.json'), 'utf8'))
 const validIndex = new Ajv2020().compile<BundleIndex>(schema('pipeline/matchbox_data/schemas/bundle-index-v2.schema.json'))
-if (!validIndex(indexValue)) throw new Error('Invalid bundle index')
+const validEnrichedIndex = new Ajv2020().compile<BundleIndex>(schema('pipeline/matchbox_data/schemas/bundle-index-v3.schema.json'))
+if (!validIndex(indexValue) && !validEnrichedIndex(indexValue)) throw new Error('Invalid bundle index')
 const index = indexValue
 const validPuzzle = new Ajv2020().compile<PreparedPuzzle>(schema('pipeline/matchbox_data/schemas/puzzle-v2.schema.json'))
 const boards = index.puzzles.map((entry, i) => {
@@ -93,6 +94,7 @@ test('real similarity score, fixed-point units, reload and unranked replay prese
   await expect(page.getByRole('status', { name: 'Game status' })).toContainText(`${expected} out of 100`)
   await expect(page.getByText(`Your total: ${(total / 1000).toFixed(3)} model units`, { exact: true })).toBeVisible()
   await expect(page.getByText(`Optimum: ${(puzzle.solution.optimalTotal / 1000).toFixed(3)} model units`, { exact: true })).toBeVisible()
+  if (index.schemaVersion === 3) await expect(page.getByRole('list', { name: 'Top dimension contributions' })).toHaveCount(puzzle.solution.pairs.length)
   const key = `matchbox.progress.v2:${puzzle.metricVersion}:practice:${puzzle.puzzleId}:1`
   await expect.poll(() => page.evaluate((storageKey) => localStorage.getItem(storageKey), key)).not.toBeNull()
   const original = await page.evaluate((storageKey) => localStorage.getItem(storageKey), key)

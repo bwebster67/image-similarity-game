@@ -114,3 +114,47 @@ The owner reported npm ci failing with EBADENGINE on Node 26.14.0/npm 11.21.3. T
 Local Node 26.14.0/npm 11.21.3 checks: npm ci --offline --no-audit --no-fund installed 232 locked packages successfully; npm run lint, npm run typecheck and npm test passed (125 tests in 10 files). npm run build and the fixture release audit passed (22 files; no installed real data). Manifest/lock engine ranges agree, accepting the verified Node 24/26 versions and rejecting Node 20/25/27. Remote CI is not claimed as run. Python implementation is unchanged and its full suite was not rerun for this toolchain-only fix.
 
 Node 26 production verification also passed: fixture browser suite, 105 tests (1.3 minutes), and npm run build:local plus the local built-bundle audit (232 files, public approval false). The targeted actual real-bundle browser suite, npm run test:e2e -- tests/e2e/real.spec.ts with MATCHBOX_REAL_BUNDLE=data/work/bundles/wrangled-review-final-v1 and MATCHBOX_TEST_PORT=5174, passed all 10 tests (25.4 seconds), checking every real board/photo and exact scoring/reload/replay in five browser projects. Both browser commands exited 0; no tests were skipped. Only the existing NO_COLOR/FORCE_COLOR warning appeared. Changes remain uncommitted; the previously authorized v0.1.0 tag is unchanged.
+
+## 2026-12-01 — Optimal-pair explanations authorized
+
+The owner requested an explanation feature using labeled embedding dimensions and then requested implementation of the reviewed plan. Selected preferences: optimal pairs only; up to three labels with minimal horizontal bars and no visible contribution values; bars scaled independently within each pair.
+
+Implementation uses the largest positive raw coordinate products for the current unnormalized dot product, with profile-order tie breaking, explicit negative-times-negative qualification and no inference about human perception. Explanations summarize pair similarity; the verified matching total establishes global optimality. Labels retain source wording and existing attribution; owner review of label quality remains a local follow-up.
+
+Explanation sidecars and bundle-index v3/provenance v2 carry independent versions and hashes. Enrichment changes bundle identity but preserves puzzle-v2 bytes, metric/scoring identities, progress keys and first completions. Existing bundles remain supported; explanation failures leave valid results usable. This authorizes local feature integration and a new staged bundle, not hosting, public release, metric changes or commits/pushes.
+
+## 2026-12-16 — Tabletop redesign direction
+
+See the [illustrated design direction](design-direction.md) for the reference artwork, interaction proposals and demo review criteria.
+
+The owner chose “The table in six poses” as the primary UI reference from the first design review. Keep the sleeve illustrations, especially the bird and trees. Carry their graphic style into the controls and table. Retire the editorial page treatment, separate “Your pairs” list, per-row Remove controls and visible photo captions for the redesign.
+
+The photos themselves should come together so the arrangement shows which pairs exist. Players should be able to separate a pair directly on the board. Preserve accessible object and partner names, neutral photographs, blind play, Undo, scoring, model explanations and first results.
+
+Explore richer animated, illustrated flames with score-dependent silhouettes and motion. Replace the realistic teak and brass rail with an expressive mid-century sculptural holder. Keep the holder for the finale.
+
+These are creative decisions for the next mockups. The exact placement and separation interaction, flame mapping and holder shape still need visual review. No implementation, new daily scoring rule, release or migration is approved here.
+
+## 2026-12-16 — Strike study interaction
+
+The owner selected a left-to-right stroke starting at the left edge. The box moves away while the struck match travels from its release point to centre, with the flame and score appearing in the same scene. This applies to the isolated tabletop demo. Keyboard, instant reveal and reduced motion remain available.
+
+## 2026-12-16 — Continuous tabletop demo
+
+The owner selected a playable three-round study and preferred the simplified Grove holder, with Sunburst also a favourite. Use Grove for this demo and retain Sunburst in the separate holder study. Each match reflects its own locked round score. The sum out of 300 is provisional for visual review. The demo leaves practice records, scoring rules and daily scheduling unchanged. Advanced 3D rendering is the next exploration after review.
+
+## 2026-12-16 — Advanced 3D study
+
+The owner requested a separate exploration of physical motion, materials, lighting and shadows in the established mid-century style. The studio uses Three.js for the sleeves, drawer, matches and Grove. Its angles, lighting presets and illustrative flame levels are for visual review only. Renderer adoption in the game remains open.
+
+## 2026-12-16 — Upright final reveal
+
+The owner endorsed the 3D models and requested an upright centerpiece. Keep the overhead perspective for pairing. At the final reveal the camera descends toward the tabletop to show Grove standing on its foot. The 3D study demonstrates this with sample scores. The camera timing and scoring presentation remain under review.
+
+## 2026-12-19 — Playable 3D matchboxes
+
+The owner selected the studio matchboxes for the playable demo. Use one sleeve and drawer through opening, dealing, gathering, closing and striking. The drawer holds prints and the face carries the striker. Preserve accessible photo buttons, score locking, the illustrated fallback and the upright Grove finale. Daily challenges and web publication follow review of this demo. The public asset list and release approval remain open.
+
+## 2026-12-19 — Match exits and desktop spacing
+
+The owner wants scored matches to leave the scene when advancing. Leave each used slot empty and reveal the three flames together at Grove. Enlarge the box and matches and align both props with the photographic grid on desktop, including the open drawer in the box height.

@@ -3,9 +3,11 @@
 **Status:** Review draft v0.1 · 2026-11-27  
 **Read first:** [SPEC.md](SPEC.md), [ARCHITECTURE.md](ARCHITECTURE.md), [AGENTS.md](AGENTS.md).
 
-This is a sequential implementation plan for Codex, not a request to implement everything at once. Deliver one independently testable milestone at a time. Stop at each review gate and report evidence. The first playable vertical slice deliberately precedes dataset acquisition; the owner can change the interaction before building a large pipeline. No code has been written as part of these documents.
+This is a sequential implementation plan for Codex, not a request to implement everything at once. Deliver one independently testable milestone at a time. Stop at each review gate and report evidence. The first playable vertical slice deliberately precedes dataset acquisition; the owner can change the interaction before building a large pipeline. Milestone evidence below and in docs records implementation; future milestones remain separately gated.
 
 **Implementation status (2026-11-28):** Milestones 0–5 are implemented. The owner confirms recognizable images and reasonable scores, accepting relatively easy perfect scores for this stage. Milestone 6 is complete for the local MVP, with owner-accepted manual-test limitations and an authorized source-only local v0.1.0 commit/tag; see docs/milestone-6.md for evidence and deferred checks. Keep the current metric, scoring, eight-card layout and all 1,854 locally eligible images unchanged. Owner feedback does not constitute a multi-person study or individual review of all 24 boards. Public-release approval remains false. Do not start Milestone 7.
+
+**Milestone 6A implementation (2026-12-01):** Local optimal-pair explanations are implemented and an enriched 24-board bundle is staged. Automated verification and known limitations are recorded in [docs/milestone-6a.md](docs/milestone-6a.md). Owner review of label quality/presentation remains pending; do not start Milestone 7.
 
 **Post-Milestone 2 owner adjustment:** Default standard boards now have eight cards in two rows of four. Historical 12-card fixtures/results retain their original identities; current practice boards use revision 2. See docs/decisions.md. Milestone 3 was subsequently authorized separately; this adjustment did not itself authorize pipeline work.
 
@@ -22,6 +24,7 @@ This is a sequential implementation plan for Codex, not a request to implement e
 | 4 | Exact offline solver and generator | 3 for real boards; fixture work can start after 0 | Reproducible verified puzzle bundles |
 | 5 | Real-data integration and playtesting | 2, 3, 4 | At least 10 reviewed playable boards, playtest notes |
 | 6 | MVP hardening and local release | 5 | Tested static build and release checklist |
+| 6A | Local optimal-pair explanations | 6; owner feature request | Versioned explanations, post-submit bars, compatibility tests and owner review |
 | 7 | Hosted daily site (future, separate authorization) | 6, permissions, owner decision | Public daily puzzle, local stats, share |
 
 Stages 0–6 constitute the local MVP. A data rights/access blocker does not block the fixture slice, but prevents claiming completion of a real-data MVP. Milestone 7 is not a task for initial implementation. Do not implement server scoring, accounts or research collection under any current milestone.
@@ -147,6 +150,16 @@ Stages 0–6 constitute the local MVP. A data rights/access blocker does not blo
 **Tests:** All automated checks; production smoke; keyboard and screen reader spot-check, mobile Safari/WebKit, storage failure, corrupted index and broken image; all acceptance criteria A1–A10 recorded with pass/fail/not-run and evidence. Run authorized real bundle checks separately. Ensure missing/unknown rights fail public export.
 
 **Completion:** Owner can play locally without external services; all applicable requirements pass or have explicit owner-accepted limitations; no automatic public deployment. Tag a local MVP code revision only after checking data is excluded. Provide owner a short handoff and recommendation based on playtest, not speculation.
+
+## Milestone 6A — Local optimal-pair explanations
+
+**Authorization:** Owner requested planning on 2026-12-01, selected optimal pairs only and three labeled bars without visible numbers, selected within-pair scaling, then explicitly requested implementation. This feature does not authorize hosting or metric changes.
+
+**Deliverables:** Offline top-three positive raw coordinate products for each representative optimal pair; stable ranking and signed-product qualifications. Versioned explanation sidecars, bundle-index v3/provenance v2, hash/identity validation and optional source-vector recomputation. Preserve puzzle-v2 bytes, model/scoring identities, progress keys and legacy bundles. Load explanations through the repository only after results are visible; provide accessible bars and non-blocking errors. Re-export the same 24 candidates into a new local bundle and stage it without overwriting prior bundles. Update relevant contracts, instructions and decision log.
+
+**Tests:** Self-authored Python/TS goldens; signed and negative-times-negative products, exact ties, fewer/no positive products, changed dimension order/count, unsupported metrics, corrupt/missing/mismatched sidecars, deterministic exports and source recomputation. Browser submit/reload/replay isolation, no draft fetch/reveal, keyboard, narrow layout and text zoom. Run lint/typecheck/Vitest/pytest/build/Playwright and local build/release audit; record actual results in docs/milestone-6a.md. Fixture CI needs no supplied data.
+
+**Completion:** A11–A13 demonstrated automatically where applicable; owner reviews real label quality and presentation. No deployment, metric change, new content filtering, commit or push. Stop before Milestone 7.
 
 ## Milestone 7 — Future: hosted daily puzzle (not MVP)
 

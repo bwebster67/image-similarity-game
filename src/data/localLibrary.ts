@@ -1,6 +1,7 @@
 import Ajv2020 from 'ajv/dist/2020.js'
 import pointerSchema from '../../schemas/local-library-v1.schema.json'
 import provenanceSchema from '../../pipeline/matchbox_data/schemas/bundle-provenance-v1.schema.json'
+import enrichedProvenanceSchema from '../../pipeline/matchbox_data/schemas/bundle-provenance-v2.schema.json'
 import { createBundleRepository, parseBundleIndex } from './bundleRepository'
 import { fixtureRepository } from './puzzleRepository'
 import type { PuzzleEntry, PuzzleRepository } from './puzzleRepository'
@@ -26,6 +27,7 @@ export interface RealLibraryInfo {
   readonly changes: readonly string[]
 }
 interface Provenance {
+  readonly schemaVersion: 1 | 2
   readonly metricVersion: string
   readonly datasetVersion: string
   readonly sourceCatalogSha256: string
@@ -34,6 +36,7 @@ interface Provenance {
 }
 const validatePointer = new Ajv2020().compile<LocalPointer>(pointerSchema)
 const validateProvenance = new Ajv2020().compile<Provenance>(provenanceSchema)
+const validateEnrichedProvenance = new Ajv2020().compile<Provenance>(enrichedProvenanceSchema)
 
 export class LocalLibraryUnavailable extends Error {}
 
@@ -56,7 +59,7 @@ export async function loadLocalLibrary(fetchFile: typeof fetch = fetch): Promise
   }
   const index = parseBundleIndex(await read('index.json'))
   const provenance: unknown = await read('provenance.json')
-  if (!validateProvenance(provenance) || index.bundleId !== pointer.bundleId ||
+  if ((!validateProvenance(provenance) && !validateEnrichedProvenance(provenance)) || provenance.schemaVersion !== (index.schemaVersion === 3 ? 2 : 1) || index.bundleId !== pointer.bundleId ||
       provenance.metricVersion !== index.metricVersion || provenance.datasetVersion !== index.datasetVersion) throw new Error('The local library data versions do not match.')
   if (new Set(provenance.credits.map((credit) => credit.artifact)).size !== 5 || provenance.credits.some((credit) =>
     credit.status === 'unknown' || credit.status === 'rejected' || !credit.allowLocalUse || !credit.allowDerivatives)) throw new Error('Local data permission is not established.')
@@ -72,6 +75,9 @@ export async function loadLocalLibrary(fetchFile: typeof fetch = fetch): Promise
   try { tutorial = (await fixtureRepository.list()).find((entry) => entry.kind === 'tutorial') }
   catch { tutorial = { puzzleId: 'synthetic-tutorial', revision: 1, kind: 'tutorial', title: 'Drawing tutorial', path: 'demo/tutorial-v1.json' } }
   const repository: PuzzleRepository = {
+    async loadExplanations(puzzle) {
+      return puzzle.kind === 'tutorial' ? null : prepared.loadExplanations?.(puzzle) ?? null
+    },
     async list() {
       return tutorial ? [...entries, tutorial] : entries
     },

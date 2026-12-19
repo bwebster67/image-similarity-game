@@ -1,0 +1,46 @@
+{
+  "bundleId": "bundle-91f2874b85797d03697055e14871482d2226f294150249f49c026593273fbbb4",
+  "catalogPath": "catalog.json",
+  "datasetVersion": "images-0ef2ad4613d365b8f117b1de838cd065742e8e2168fd9e887a3e5da6e02d3250",
+  "metricVersion": "dot-69a23c7ab9be4938ab1d25d8b1369aebd062deff41ccfd5b4ceac129d2a08535",
+  "puzzles": [
+    {
+      "explanationPath": "explanations/puzzle-d17d892e3a0018212256b61e350d77b0de77145187b007a2f6aa127e9048dbe3.json",
+      "explanationSha256": "332cab0b8270c796199f33574f117b974fd477585cab7f53e1bc55d14b1a120f",
+      "kind": "practice",
+      "path": "puzzles/puzzle-d17d892e3a0018212256b61e350d77b0de77145187b007a2f6aa127e9048dbe3.json",
+      "puzzleId": "puzzle-d17d892e3a0018212256b61e350d77b0de77145187b007a2f6aa127e9048dbe3",
+      "revision": 1,
+      "title": "Candidate 1 (uniform)"
+    },
+    {
+      "explanationPath": "explanations/puzzle-f820e2da5803a0e751bd69b03006d706cc96d7752647912d743958ba7c56dc17.json",
+      "explanationSha256": "6a859b37405b6ae1fc74731d3d8f507c1e99e505da205e870a0cf3393332a240",
+      "kind": "practice",
+      "path": "puzzles/puzzle-f820e2da5803a0e751bd69b03006d706cc96d7752647912d743958ba7c56dc17.json",
+      "puzzleId": "puzzle-f820e2da5803a0e751bd69b03006d706cc96d7752647912d743958ba7c56dc17",
+      "revision": 1,
+      "title": "Candidate 2 (uniform)"
+    },
+    {
+      "explanationPath": "explanations/puzzle-35e2b33018ce607d5640413b8c57d05d01b7aeae12e6df3e6eeeca2fe796fb0d.json",
+      "explanationSha256": "9069b19b9c1a4d207fef6569f889fd73cde12404a9b2199702bbe05367b76e78",
+      "kind": "practice",
+      "path": "puzzles/puzzle-35e2b33018ce607d5640413b8c57d05d01b7aeae12e6df3e6eeeca2fe796fb0d.json",
+      "puzzleId": "puzzle-35e2b33018ce607d5640413b8c57d05d01b7aeae12e6df3e6eeeca2fe796fb0d",
+      "revision": 1,
+      "title": "Candidate 3 (neighborhood)"
+    },
+    {
+      "explanationPath": "explanations/puzzle-b37ae8af8049005e0a147da88505b68f6aa92679c50654cf12daf9ddadb4b1ee.json",
+      "explanationSha256": "e037145a64b28555b94d50f8f3dfcacec1ce8504584cecd027cc73e2df842c71",
+      "kind": "practice",
+      "path": "puzzles/puzzle-b37ae8af8049005e0a147da88505b68f6aa92679c50654cf12daf9ddadb4b1ee.json",
+      "puzzleId": "puzzle-b37ae8af8049005e0a147da88505b68f6aa92679c50654cf12daf9ddadb4b1ee",
+      "revision": 1,
+      "title": "Candidate 4 (neighborhood)"
+    }
+  ],
+  "releaseProfile": "local",
+  "schemaVersion": 3
+}

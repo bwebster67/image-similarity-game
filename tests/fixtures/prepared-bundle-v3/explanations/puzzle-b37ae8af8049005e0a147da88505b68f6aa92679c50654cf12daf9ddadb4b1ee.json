@@ -1,0 +1,108 @@
+{
+  "algorithmVersion": "positive-dot-top3-v1",
+  "metricVersion": "dot-69a23c7ab9be4938ab1d25d8b1369aebd062deff41ccfd5b4ceac129d2a08535",
+  "pairs": [
+    {
+      "dimensions": [
+        {
+          "bothNegative": false,
+          "contribution": 0.8781055446010395,
+          "dimensionId": 2,
+          "label": "z"
+        },
+        {
+          "bothNegative": true,
+          "contribution": 0.6941838842568372,
+          "dimensionId": 0,
+          "label": "x"
+        },
+        {
+          "bothNegative": false,
+          "contribution": 0.5416910567700653,
+          "dimensionId": 1,
+          "label": "y"
+        }
+      ],
+      "pair": [
+        "object-03",
+        "object-11"
+      ]
+    },
+    {
+      "dimensions": [
+        {
+          "bothNegative": false,
+          "contribution": 0.9823104274409954,
+          "dimensionId": 1,
+          "label": "y"
+        },
+        {
+          "bothNegative": false,
+          "contribution": 0.10453300793813688,
+          "dimensionId": 2,
+          "label": "z"
+        },
+        {
+          "bothNegative": false,
+          "contribution": 0.014440160590700194,
+          "dimensionId": 0,
+          "label": "x"
+        }
+      ],
+      "pair": [
+        "object-04",
+        "object-15"
+      ]
+    },
+    {
+      "dimensions": [
+        {
+          "bothNegative": true,
+          "contribution": 0.453165221780491,
+          "dimensionId": 0,
+          "label": "x"
+        },
+        {
+          "bothNegative": false,
+          "contribution": 0.2838268146903216,
+          "dimensionId": 1,
+          "label": "y"
+        }
+      ],
+      "pair": [
+        "object-07",
+        "object-14"
+      ]
+    },
+    {
+      "dimensions": [
+        {
+          "bothNegative": false,
+          "contribution": 0.3067652351604086,
+          "dimensionId": 1,
+          "label": "y"
+        },
+        {
+          "bothNegative": false,
+          "contribution": 0.23775527262861523,
+          "dimensionId": 0,
+          "label": "x"
+        },
+        {
+          "bothNegative": false,
+          "contribution": 0.23400226665925675,
+          "dimensionId": 2,
+          "label": "z"
+        }
+      ],
+      "pair": [
+        "object-09",
+        "object-13"
+      ]
+    }
+  ],
+  "puzzleId": "puzzle-b37ae8af8049005e0a147da88505b68f6aa92679c50654cf12daf9ddadb4b1ee",
+  "revision": 1,
+  "schemaVersion": 1,
+  "sourceCatalogSha256": "bfd864211e8645d7a13e741bb34f495f9baa1e55c7d135415ec9b03bd0ff83f9"
+}

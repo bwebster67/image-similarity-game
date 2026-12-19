@@ -74,7 +74,7 @@ export function auditBuild(project: string, output: string, profile: 'fixture' |
     allowed.set(`${base}manifest.json`, null)
     for (const file of manifest.files) {
       if (!object(file) || typeof file.path !== 'string' || typeof file.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(file.sha256) ||
-          !/^(?:(?:index|catalog|provenance)\.json|puzzles\/puzzle-[a-f0-9]{64}\.json|assets\/[a-f0-9]{64}\.webp)$/.test(file.path)) throw new Error('Unexpected local bundle artifact.')
+          !/^(?:(?:index|catalog|provenance)\.json|(?:puzzles|explanations)\/puzzle-[a-f0-9]{64}\.json|assets\/[a-f0-9]{64}\.webp)$/.test(file.path)) throw new Error('Unexpected local bundle artifact.')
       const path = `${base}${file.path}`
       if (allowed.has(path)) throw new Error('Duplicate local bundle file.')
       allowed.set(path, file.sha256)

@@ -10,6 +10,8 @@ from .common import ImportFailure, canonical_bytes, digest, file_digest, inside,
 from .generation import make_puzzle, validate_generation
 from .puzzles import validate_puzzle
 from .rights import check_rights
+from .catalog import validate_catalog
+from .explanations import ALGORITHM, make_explanations, validate_explanations
 
 
 def export_bundle(catalog_path: Path, generation: Path, output: Path,
@@ -44,11 +46,15 @@ def export_bundle(catalog_path: Path, generation: Path, output: Path,
     puzzles = [make_puzzle(by_id[candidate_id], batch, catalog, weights, release_profile) for candidate_id in selected]
     for puzzle in puzzles:
         validate_puzzle(puzzle)
+    vectors = np.load(catalog_path.parent / catalog["embedding"]["vectorsPath"], allow_pickle=False)
+    explanations = [make_explanations(puzzle, catalog, vectors) for puzzle in puzzles]
+    explanation_hashes = [{"puzzleId": value["puzzleId"], "sha256": digest(canonical_bytes(value))} for value in explanations]
     # Public credits deliberately omit offline evidence paths, reviewer identities,
-    # raw vectors, dimension labels, full catalog and generation diagnostics.
+    # raw vectors, full dimension lists, full catalog and generation diagnostics.
     credit_keys = ("rightsId", "license", "source", "attribution", "status", "allowLocalUse", "allowRedistribution", "allowDerivatives")
     provenance = {
-        "schemaVersion": 1, "sourceCatalogSha256": batch["sourceCatalogSha256"], "batchId": batch["batchId"],
+        "schemaVersion": 2, "sourceCatalogSha256": batch["sourceCatalogSha256"], "batchId": batch["batchId"],
+        "explanationAlgorithmVersion": ALGORITHM, "explanationHashes": explanation_hashes,
         "metricVersion": batch["metric"]["metricVersion"], "datasetVersion": catalog["datasetVersion"],
         "generatorVersion": batch["generatorVersion"], "config": batch["config"],
         "configSha256": batch["configSha256"], "candidateIds": selected,
@@ -60,22 +66,26 @@ def export_bundle(catalog_path: Path, generation: Path, output: Path,
                     for name in ("images", "embedding", "mapping", "dimensionLabels", "derivedWeights")],
         "changes": ["Owner supplied wrangled CSV; prior wrangling steps not supplied. Selected profile values retained unchanged.",
                     "Dot products without normalization; signed half-away-from-zero integer quantization at scale 1000.",
+                    "Top three positive raw dimension products per representative optimal pair; omitted dimensions still affect weights. Labels retained as supplied.",
                     "Images oriented/color-managed, downsized without enlargement, encoded WebP and stripped of metadata. No endorsement implied."],
         "tools": batch["tools"],
     }
     bundle_id = f"bundle-{digest(canonical_bytes(provenance))}"
     if provenance["configSha256"] != digest(canonical_bytes(provenance["config"])):
         raise ImportFailure("Generation configuration checksum mismatch.")
-    index = {"schemaVersion": 2, "bundleId": bundle_id, "catalogPath": "catalog.json",
+    index = {"schemaVersion": 3, "bundleId": bundle_id, "catalogPath": "catalog.json",
              "metricVersion": provenance["metricVersion"], "datasetVersion": provenance["datasetVersion"],
              "releaseProfile": release_profile,
              "puzzles": [{"puzzleId": puzzle["puzzleId"], "revision": 1, "kind": "practice",
                           "title": f"Candidate {index + 1} ({by_id[selected[index]]['strategy']})",
+                          "explanationPath": f"explanations/{puzzle['puzzleId']}.json",
+                          "explanationSha256": explanation_hashes[index]["sha256"],
                           "path": f"puzzles/{puzzle['puzzleId']}.json"} for index, puzzle in enumerate(puzzles)]}
     output.parent.mkdir(parents=True, exist_ok=True)
     with staging_directory(output, ".matchbox-export-") as staging:
         (staging / "puzzles").mkdir()
         (staging / "assets").mkdir()
+        (staging / "explanations").mkdir()
         write_json(staging / "index.json", index)
         write_json(staging / "catalog.json", {"schemaVersion": 2, "bundleId": bundle_id, "assets": assets})
         write_json(staging / "provenance.json", provenance)
@@ -83,23 +93,32 @@ def export_bundle(catalog_path: Path, generation: Path, output: Path,
             write_json(staging / "approval.json", approval)
         for puzzle in puzzles:
             write_json(staging / f"puzzles/{puzzle['puzzleId']}.json", puzzle)
+        for value in explanations:
+            write_json(staging / f"explanations/{value['puzzleId']}.json", value)
         for asset in assets:
             shutil.copyfile(inside(catalog_path.parent, asset["imagePath"]), staging / asset["imagePath"])
         files = sorted(path for path in staging.rglob("*") if path.is_file())
         write_json(staging / "manifest.json", {"schemaVersion": 1, "bundleId": bundle_id,
                    "files": [{"path": path.relative_to(staging).as_posix(), "sha256": file_digest(path), "bytes": path.stat().st_size} for path in files]})
-        validate_bundle(staging, release_profile)
+        validate_bundle(staging, release_profile, catalog_path)
     return index
 
 
-def validate_bundle(root: Path, release_profile: str = "local") -> dict:
+def validate_bundle(root: Path, release_profile: str = "local", source_catalog: Path | None = None) -> dict:
     index = read_object(root / "index.json")
     catalog = read_object(root / "catalog.json")
     provenance = read_object(root / "provenance.json")
     manifest = read_object(root / "manifest.json")
-    for value, schema in [(index, "bundle-index-v2"), (catalog, "bundle-catalog-v2"),
-                          (provenance, "bundle-provenance-v1"), (manifest, "bundle-manifest-v1")]:
+    enriched = index.get("schemaVersion") == 3
+    for value, schema in [(index, "bundle-index-v3" if enriched else "bundle-index-v2"), (catalog, "bundle-catalog-v2"),
+                          (provenance, "bundle-provenance-v2" if enriched else "bundle-provenance-v1"), (manifest, "bundle-manifest-v1")]:
         validate_schema(value, f"{schema}.schema.json")
+    source = validate_catalog(source_catalog) if source_catalog else None
+    vectors = None
+    if source_catalog:
+        if file_digest(source_catalog) != provenance["sourceCatalogSha256"]:
+            raise ImportFailure("Explanation source catalog mismatch.")
+        vectors = np.load(source_catalog.parent / source["embedding"]["vectorsPath"], allow_pickle=False)
     bundle_id = f"bundle-{digest(canonical_bytes(provenance))}"
     if any(value["bundleId"] != bundle_id for value in (index, catalog, manifest)):
         raise ImportFailure("Bundle identity mismatch.")
@@ -149,6 +168,7 @@ def validate_bundle(root: Path, release_profile: str = "local") -> dict:
     used = set()
     hashes = []
     candidate_ids = []
+    explanation_hashes = []
     for entry in index["puzzles"]:
         identity = (entry["puzzleId"], entry["revision"])
         if identity in identities or entry["path"] in allowed or entry["path"] != f"puzzles/{entry['puzzleId']}.json":
@@ -170,6 +190,21 @@ def validate_bundle(root: Path, release_profile: str = "local") -> dict:
         hashes.append({"puzzleId": entry["puzzleId"], "sha256": file_digest(path)})
         candidate_ids.append(puzzle["provenance"]["candidateId"])
         allowed.add(entry["path"])
+        if enriched:
+            explanation_path = entry["explanationPath"]
+            if explanation_path != f"explanations/{puzzle['puzzleId']}.json":
+                raise ImportFailure("Incorrect explanation path.")
+            explanation = read_object(inside(root, explanation_path))
+            validate_explanations(explanation, puzzle)
+            explanation_hash = file_digest(inside(root, explanation_path))
+            if explanation_hash != entry["explanationSha256"]:
+                raise ImportFailure("Explanation checksum mismatch.")
+            if source is not None and explanation != make_explanations(puzzle, source, vectors):
+                raise ImportFailure("Explanations do not reproduce from source vectors.")
+            explanation_hashes.append({"puzzleId": puzzle["puzzleId"], "sha256": explanation_hash})
+            allowed.add(explanation_path)
+    if enriched and explanation_hashes != provenance["explanationHashes"]:
+        raise ImportFailure("Explanation provenance coverage mismatch.")
     if (used != set(assets) or hashes != provenance["puzzleHashes"] or candidate_ids != provenance["candidateIds"]
             or len(set(candidate_ids)) != len(candidate_ids) or index["metricVersion"] != provenance["metricVersion"] or index["datasetVersion"] != provenance["datasetVersion"]):
         raise ImportFailure("Bundle coverage/provenance mismatch.")

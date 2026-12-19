@@ -1,8 +1,38 @@
 # Matchbox
 
-Local-first image-pairing puzzle prototype. **Milestone 6 complete: local MVP 0.1.0, with owner-accepted manual-test limitations.** This checkout opens 24 real-photo puzzles with saved drafts, locked first results, undo and unranked replay. Every board has eight photos in two rows of four. The drawing tutorial and standalone synthetic demo remain available.
+Local-first image-pairing puzzle prototype. **Milestone 6 complete: local MVP 0.1.0, with owner-accepted manual-test limitations. Milestone 6A adds local optimal-pair explanations.** This checkout opens 24 real-photo puzzles with saved drafts, locked first results, undo and unranked replay. Every board has eight photos in two rows of four. The drawing tutorial and standalone synthetic demo remain available.
 
 Read [AGENTS.md](AGENTS.md), [SPEC.md](SPEC.md), [ARCHITECTURE.md](ARCHITECTURE.md) and [PLAN.md](PLAN.md) for constraints and gates. The eight-card local default is owner-approved; other experimental product defaults remain subject to review. Matchbox is a working name, not a cleared trademark. No source license has been selected; this repository does not grant rights to datasets or change existing licenses.
+
+## 3D material study
+
+Run `npm run dev` and open [the 3D studio](http://127.0.0.1:5173/studio.html). Drag vertically to slide the drawer, or use the box button. Drag sideways or focus the scene and use the left and right arrows to turn. Try **Tilt**, the magnifier and the three lighting presets on each sleeve. Switch to **Grove** for a sculpted holder with three illustrative flame levels. Replay resets the pose. Reduced motion shows the settled objects immediately.
+
+Choose **Grove** to move from overhead to a low perspective view of the upright holder. **Angle** and **Front** change the inspection view. The three sample scores drive both the illustrated flames and the displayed sum. **Box** reverses the camera move.
+
+This isolated study uses Three.js and its types as development dependencies for WebGL 2 rendering, shadow maps and procedural geometry. Textures come from the tabletop artwork and generated stock. It reads no practice data and saves no results. Browsers without WebGL 2 get a link to the playable demo.
+
+## Three-round tabletop demo
+
+Run `npm run dev` and open [Play three rounds](http://127.0.0.1:5173/play.html). Pair eight cards, submit, then swipe right or choose **Light match** or **Show result now**. Compare each result or review all three from Grove. The demo sums the three scores out of 300. It uses a fixed set of practice boards, keeps progress in memory and starts over on refresh. The normal game and saved results are independent.
+
+Each round opens a 3D drawer and deals the eight photographs. Submitting returns the prints in pairs, closes the drawer and moves that same model into position for a left-to-right strike. The images remain native buttons. If WebGL 2 is unavailable or lost, the illustrated box keeps the current draft and controls.
+
+Choose **See Grove** after the third reveal. The upright 3D holder uses your locked round scores in left-to-right order. Choose **Show scores now** to skip the camera move. Reduced motion skips it automatically. An illustrated holder preserves the same scores and comparisons if WebGL 2 is unavailable or its context is lost.
+
+The demo uses the installed photo library or falls back to drawings if unavailable. [Play with drawings](http://127.0.0.1:5173/play.html?source=fixture) forces the synthetic boards. Like the studies below, this page is served by the development server only.
+
+## Tabletop pairing demo
+
+Run `npm run dev` after setup and open [the separate tabletop](http://127.0.0.1:5173/tabletop.html). The normal game stays at `/`. This development-only page uses the installed photo library when available. [Use practice drawings](http://127.0.0.1:5173/tabletop.html?source=fixture) for a reproducible fixture session.
+
+Choose two images by tap, click, Enter or Space. Repeat or press Escape to cancel selection. Activate either joined image to split the pair in place. Undo restores the previous arrangement. Four pairs unlock Next deal. This study has no scoring, saved progress or daily rounds. Sound starts muted. See the [design direction](docs/design-direction.md).
+
+Open the [strike and fire study](http://127.0.0.1:5173/tabletop.html?study=strike) and swipe from left to right. The box slides away as the lit match moves to the centre. You can also activate Light match or skip directly to the result. Compare flames with the sample score slider. This separate study never reads or writes game progress.
+
+Compare [Sunburst, Grove and Atomic](http://127.0.0.1:5173/centerpiece.html) with the same three adjustable sample scores. The sum out of 300 is illustrative. Pause the flames to compare stills or replay the assembly. The strike study synthesizes its sound locally and starts muted.
+
+Run `npm test` for placement and audio coverage and `npx playwright test --config playwright.tabletop.config.ts` for the separate development-page browser checks.
 
 ## Prerequisites
 
@@ -107,7 +137,7 @@ The tracked configuration requests 50 eight-card candidates per strategy, seed 2
 
 Generation writes private batch.json and weights.npy. The batch records source/catalog/profile/mapping/configuration/weight identities, metric/generator/tool versions, deterministic selection, rejected candidates and exact per-board diagnostics: greedy/optimal/minimum totals, chance expectation as a rational, best strictly lower total, optimal tie count and fraction within 5% of the adjusted optimum. NetworkX runs maximum-cardinality maximum-weight matching; independent enumeration checks the optimum and chooses the lexicographically first optimal matching. Raw-versus-quantized optimum comparisons are retained offline. Default generation is eight cards; explicit 12-card regression/export configurations are supported, with 10,395 matchings independently checked.
 
-Export writes only index.json, a referenced-asset catalog, minimal attribution/provenance, a checksum/size manifest, per-puzzle JSON and referenced optimized images. There are no vectors, CSVs, dimension labels, full similarity matrices, private evidence paths or full-catalog downloads in a browser bundle. All selected puzzles are schema v2 with signed fixed-point weights; historical fixture-v1 and progress-v1 payloads remain unchanged. The static repository adapter is connected in Milestone 5. Once staged locally, the app opens the real-photo library; model weights/totals display to three decimal places while scoring continues to use exact integers.
+Export writes only index.json, a referenced-asset catalog, minimal attribution/provenance, a checksum/size manifest, per-puzzle JSON and referenced optimized images. There are no vectors, CSVs, full dimension lists, full similarity matrices, private evidence paths or full-catalog downloads in a browser bundle. Enriched bundle-index v3 exports include only the top three positive dimension products for each displayed optimal pair, in independently versioned, checksummed explanation sidecars. Legacy v2 bundles remain playable without explanations. All selected puzzles are schema v2 with signed fixed-point weights; historical fixture-v1 and progress-v1 payloads remain unchanged. The static repository adapter is connected in Milestone 5; Milestone 6A adds optional post-submit dimension bars without changing puzzle-v2 payloads or saved results. Once staged locally, the app opens the real-photo library; model weights/totals display to three decimal places while scoring continues to use exact integers.
 
 Real export currently uses the local profile. Public export additionally requires `--release-profile public --approval <file>` matching [the public approval schema](pipeline/matchbox_data/schemas/public-approval-v1.schema.json), cleared independent rights, ownerPublicReleaseApproved true, exact candidate IDs and asset hashes tied to this catalog/batch. Current owner approval is false, so actual public export fails. `validate --bundle <directory> --release-profile public` also rejects a local bundle. Milestone 5 stages the validated minimal bundle under ignored public/generated for local play; nothing is deployed. Normal builds exclude it; only build:local includes the active validated bundle.
 
@@ -183,3 +213,21 @@ npm run release:check -- local
 The audit emits a file/hash/size inventory and an artifact fingerprint. Both profiles report publicReleaseApproved false. The local audit also independently validates the built bundle with Python. These commands do not grant publication permission. Never upload dist from the local profile. See the [release checklist](docs/local-release.md) for source-only setup, real-data staging, rollback and remaining review gates.
 
 The owner accepted the documented manual-review limits and authorized the source-only local commit/tag on 2026-11-28. The local v0.1.0 tag identifies the release source. No push, publication or Milestone 7 work is authorized. See docs/milestone-6.md for actual checks and deferred native screen-reader/physical-device/broader-playtest coverage.
+
+## Optimal-pair explanations (Milestone 6A)
+
+After submission, each pair in “One best arrangement” shows up to three supplied dimension labels with proportional horizontal bars. Each pair has its own scale: its strongest positive contribution fills the bar. No contribution numbers are displayed. Other dimensions, including negative contributions, still affect pair weights. These labels explain model similarity, not human perception or the whole matching decision. Two negative coordinates can yield a positive contribution; those entries are explicitly qualified.
+
+The offline exporter computes raw coordinate products for the current dot/no-normalization metric, ranks positive products before rounding and breaks exact ties by profile column order. Labels retain their supplied wording. Browser bundles include only selected contributions for the representative optimal pairs. Older bundles and synthetic tutorial boards still work without explanations. Missing/corrupt sidecars leave scores and saved results usable with a non-blocking message; reopen results to retry.
+
+To enrich the existing 24-board local library, activate the documented venv and use a new output directory:
+
+```powershell
+python -m matchbox_data export --catalog data/work/catalogs/wrangled-49d-all-images-v1/catalog.json --generation data/work/generation/wrangled-candidates-final-v1 --output data/work/bundles/wrangled-explanations-v1
+python -m matchbox_data validate --bundle data/work/bundles/wrangled-explanations-v1 --source-catalog data/work/catalogs/wrangled-49d-all-images-v1/catalog.json
+npm run stage:local -- data/work/bundles/wrangled-explanations-v1
+npm run build:local
+npm run release:check -- local
+```
+
+`validate --bundle --source-catalog` additionally recomputes explanations from the source vectors. Export always performs this recomputation before publication. A bundle-only validation checks schemas, identities, semantic coverage, hashes, rights and exact file lists without requiring private inputs. Enriched bundles get new bundle identities; puzzle files, model/scoring identities and progress keys stay unchanged. Source attribution and public-release restrictions still apply. See [Milestone 6A evidence](docs/milestone-6a.md).

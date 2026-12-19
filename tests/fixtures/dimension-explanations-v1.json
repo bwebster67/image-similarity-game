@@ -1,0 +1,206 @@
+{
+  "catalog": {
+    "embedding": {
+      "conceptIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "dimensionColumns": [
+        "round",
+        "wood",
+        "soft",
+        "bright",
+        "tall"
+      ],
+      "metricConfig": {
+        "normalization": "none",
+        "operation": "dot",
+        "quantization": {
+          "rule": "half-away-from-zero",
+          "scale": 1000,
+          "version": "signed-half-away-q1000-v1"
+        }
+      }
+    }
+  },
+  "explanations": {
+    "algorithmVersion": "positive-dot-top3-v1",
+    "metricVersion": "dot-9d3d748d9dbd6d57687df233516eb9a03663c857e7a8f643416c99b67fb9270c",
+    "pairs": [
+      {
+        "dimensions": [
+          {
+            "bothNegative": false,
+            "contribution": 9.0,
+            "dimensionId": 0,
+            "label": "round"
+          },
+          {
+            "bothNegative": true,
+            "contribution": 4.0,
+            "dimensionId": 2,
+            "label": "soft"
+          },
+          {
+            "bothNegative": false,
+            "contribution": 2.0,
+            "dimensionId": 1,
+            "label": "wood"
+          }
+        ],
+        "pair": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "dimensions": [
+          {
+            "bothNegative": false,
+            "contribution": 2.0,
+            "dimensionId": 4,
+            "label": "tall"
+          }
+        ],
+        "pair": [
+          "c",
+          "d"
+        ]
+      }
+    ],
+    "puzzleId": "puzzle-04ed33b9b370e9824799bf8fd6a6d5c163163d3beacb7da5c314d79b191c2a02",
+    "revision": 1,
+    "schemaVersion": 1,
+    "sourceCatalogSha256": "4d72a2de7aae1024688ecc55a5dab7fe1066361f14a2366e4d6eec1aa0153732"
+  },
+  "puzzle": {
+    "cards": [
+      {
+        "conceptId": "a",
+        "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+        "label": "A"
+      },
+      {
+        "conceptId": "b",
+        "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+        "label": "B"
+      },
+      {
+        "conceptId": "c",
+        "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+        "label": "C"
+      },
+      {
+        "conceptId": "d",
+        "imagePath": "assets/0000000000000000000000000000000000000000000000000000000000000000.webp",
+        "label": "D"
+      }
+    ],
+    "datasetVersion": "self-authored-explanations-v1",
+    "edgeTotal": 16000,
+    "edges": [
+      {
+        "pair": [
+          "a",
+          "b"
+        ],
+        "weight": 14000
+      },
+      {
+        "pair": [
+          "a",
+          "c"
+        ],
+        "weight": 0
+      },
+      {
+        "pair": [
+          "a",
+          "d"
+        ],
+        "weight": 0
+      },
+      {
+        "pair": [
+          "b",
+          "c"
+        ],
+        "weight": 0
+      },
+      {
+        "pair": [
+          "b",
+          "d"
+        ],
+        "weight": 0
+      },
+      {
+        "pair": [
+          "c",
+          "d"
+        ],
+        "weight": 2000
+      }
+    ],
+    "generatorVersion": "candidate-v1",
+    "kind": "practice",
+    "metricVersion": "dot-9d3d748d9dbd6d57687df233516eb9a03663c857e7a8f643416c99b67fb9270c",
+    "provenance": {
+      "candidateId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "description": "Self-authored synthetic dimension example.",
+      "kind": "embedding",
+      "rights": "owner-authorized-local",
+      "sourceCatalogSha256": "4d72a2de7aae1024688ecc55a5dab7fe1066361f14a2366e4d6eec1aa0153732"
+    },
+    "puzzleId": "puzzle-04ed33b9b370e9824799bf8fd6a6d5c163163d3beacb7da5c314d79b191c2a02",
+    "revision": 1,
+    "schemaVersion": 2,
+    "scoringVersion": "chance-adjusted-v1",
+    "solution": {
+      "optimalTotal": 16000,
+      "pairs": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ]
+    },
+    "weightScale": 1000
+  },
+  "vectors": [
+    [
+      3.0,
+      2.0,
+      -2.0,
+      1.0,
+      0.0
+    ],
+    [
+      3.0,
+      1.0,
+      -2.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

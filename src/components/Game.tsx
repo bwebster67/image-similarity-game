@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import type { GameAction, GameState } from '../domain/game'
 import { pairKey } from '../domain/puzzle'
 import type { Card, Pair, Puzzle } from '../domain/puzzle'
+import type { ExplanationState } from '../domain/explanations'
 import { Results } from './Results'
 import { ObjectImage } from './ObjectImage'
 import styles from './Game.module.css'
@@ -13,13 +14,14 @@ function cardById(puzzle: Puzzle, id: string): Card {
   return card
 }
 
-const pairColors = ['#f6dfd9', '#e1ead1', '#dce7f6', '#f6e8bc', '#e9dff5', '#d3ede8', '#f5dded', '#dfe1e5'] as const
+const pairColors = ['#dce7f6', '#f6e8bc', '#e9dff5', '#d3ede8', '#f5dded', '#dfe1e5', '#f6dfd9', '#e1ead1',] as const
 function pairStyle(index: number): CSSProperties & { '--pair-color': string } {
   return { '--pair-color': pairColors[index] ?? '#ffffff' }
 }
 
-export function Game({ state, onAction: dispatch, title, replay, onSkip }: {
+export function Game({ state, onAction: dispatch, title, replay, onSkip, explanations = { status: 'absent' } }: {
   state: GameState; onAction: (action: GameAction) => void; title: string; replay: boolean; onSkip: (() => void) | null
+  explanations?: ExplanationState
 }) {
   const puzzle = state.puzzle
   const [missingImages, setMissingImages] = useState(false)
@@ -69,7 +71,7 @@ export function Game({ state, onAction: dispatch, title, replay, onSkip }: {
       </section>}
       <p role="status" aria-label="Game status" className={styles.status}>{state.message}{missingImages ? ' Some images are unavailable. Continue using object names; these assets need content repair.' : ''}</p>
       {state.error && <p role="alert">{state.error}</p>}
-      {state.result ? <Results puzzle={puzzle} pairs={state.pairs} result={state.result} titleRef={resultsTitle} replay={replay} /> : <>
+      {state.result ? <Results puzzle={puzzle} pairs={state.pairs} result={state.result} titleRef={resultsTitle} replay={replay} explanations={explanations} /> : <>
         <section aria-labelledby="board-title">
           <div className={styles.sectionHeader}>
             <h2 id="board-title">Make your pairs</h2>

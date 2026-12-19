@@ -4,6 +4,7 @@ import preparedSchema from '../../pipeline/matchbox_data/schemas/puzzle-v2.schem
 import indexSchema from '../../schemas/index-v1.schema.json'
 import { validatePuzzleSemantics } from '../domain/puzzle'
 import type { FixturePuzzle, PreparedPuzzle, Puzzle } from '../domain/puzzle'
+import type { PairExplanations } from '../domain/explanations'
 
 const validateFixture = new Ajv2020({ allErrors: true }).compile<FixturePuzzle>(schema)
 const validatePrepared = new Ajv2020({ allErrors: true }).compile<PreparedPuzzle>(preparedSchema)
@@ -17,6 +18,7 @@ export function parsePuzzle(value: unknown): Puzzle {
 export interface PuzzleRepository {
   list(): Promise<readonly PuzzleEntry[]>
   load(puzzleId: string, revision: number): Promise<Puzzle>
+  loadExplanations?(puzzle: Puzzle): Promise<PairExplanations | null>
 }
 
 export interface PuzzleEntry {

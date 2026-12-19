@@ -57,3 +57,9 @@ createBundleRepository loads validated static index/catalog/puzzle files at a sa
 ## Local-library reference v1 (Milestone 5)
 
 Root schemas/local-library-v1.schema.json describes the tiny Node-staged local.json reference: schemaVersion 1 and an exact bundle-<SHA-256> ID. Browser validation uses that same schema, derives a safe immutable generated/<bundleId>/ path and validates index/provenance permissions and model identities. The Node stage command validates both full source and destination bundles with the existing Python CLI before publishing the reference. This reference contains no vectors, catalog rows or weights. The selected app can now use the real repository; standalone fixture mode remains available.
+
+## Optional optimal-pair explanations (Milestone 6A)
+
+Packaged `bundle-index-v3.schema.json` and `bundle-provenance-v2.schema.json` add required explanation references/checksums and algorithm/hash provenance. `pair-explanations-v1.schema.json` carries puzzle/revision, metric/source identity and canonical optimal pairs with up to three positive raw contributions each (`dimensionId` is the profile column index, original `label`, finite positive `contribution`, `bothNegative`). Semantic validation checks coverage, uniqueness and ranking; source-aware Python validation recomputes products. Empty dimension lists are valid when no positive products exist. Browser fetch verifies sidecar bytes before parsing.
+
+Legacy bundle-index v2/provenance v1, puzzle-v2, catalog-v2, manifest-v1 and progress-v2 retain their contracts. An enriched bundle has a new bundle ID, while unchanged puzzle bytes keep existing saved results usable.

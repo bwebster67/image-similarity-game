@@ -1,0 +1,62 @@
+.study {
+  width: min(96vw, 85svh, 800px);
+  padding: 22px 0;
+  text-align: center;
+}
+.choices, .summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.choices button {
+  min-height: 44px;
+  padding: 8px clamp(8px, 2.4vw, 25px);
+  background: var(--grain), #fff7df;
+  border-radius: 2px;
+  font: bold 1rem Arial, sans-serif;
+  box-shadow: 0 2px #b6a884, 1px 4px 6px #4b2e1924;
+}
+.choices button[aria-pressed=true] {
+  background-color: var(--olive);
+  color: var(--paper);
+  box-shadow: 0 2px #313819, 1px 3px 5px #4b2e1924;
+  transform: rotate(-2deg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.art { width: 100%; display: block; overflow: visible; margin: 8px 0; }
+.holder {
+  filter: drop-shadow(0 2px 0 #5b381854) drop-shadow(2px 6px 5px #703a192b);
+  animation: rise .38s cubic-bezier(.2,.72,.28,1.12) backwards;
+}
+.arrival { animation: seat .45s cubic-bezier(.16,.76,.32,1.08) backwards; transform-origin: 0 85px; }
+.art > g > g:nth-child(2) .arrival * { animation-delay: -.43s; }
+.art > g > g:nth-child(3) .arrival * { animation-delay: -.87s; }
+@keyframes rise { from { transform: translateY(55px); opacity: 0; } }
+@keyframes seat { from { transform: translateY(-42px) rotate(-8deg); opacity: 0; } }
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  width: 79.17%;
+  margin-inline: auto;
+}
+.scores label { display: grid; justify-items: center; overflow-wrap: anywhere; }
+.scores span { color: var(--olive); font-size: .85rem; font-weight: bold; }
+.scores strong { font: bold clamp(1.2rem, 4vw, 1.85rem) Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.scores input { accent-color: #b13b18; width: 81%; min-width: 0; height: 44px; cursor: pointer; margin: 0; }
+.summary { margin-top: 8px; gap: 16px 34px; }
+.summary strong { margin-left: 6px; font: bold 1.3rem Arial, sans-serif; }
+.study[data-paused=true] .arrival, .study[data-paused=true] .holder { animation: none; }
+.study[data-paused=true] .arrival * { animation-play-state: paused; }
+@media (max-width: 540px) {
+  .study { width: 98vw; }
+  .choices { gap: 7px; }
+  .scores { width: 97%; }
+  .art { margin: 22px 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study .art * { animation: none; }
+  .summary > div { display: none; }
+}

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { webcrypto } from 'node:crypto'
 import { afterEach, expect, test, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { loadLocalLibrary, LocalLibraryUnavailable } from '../data/localLibrary'
 import { Root } from './Root'
 import { App } from './App'
@@ -13,12 +14,13 @@ import { parseBundleIndex } from '../data/bundleRepository'
 
 const root = 'tests/fixtures/prepared-bundle-v2'
 const index = parseBundleIndex(JSON.parse(readFileSync(join(root, 'index.json'), 'utf8')))
-function files(mutate?: (value: unknown, path: string) => unknown): typeof fetch {
+function files(mutate?: (value: unknown, path: string) => unknown, fileRoot = root): typeof fetch {
+  const selectedIndex = parseBundleIndex(JSON.parse(readFileSync(join(fileRoot, 'index.json'), 'utf8')))
   return vi.fn(async (input: RequestInfo | URL) => {
     const path = (typeof input === 'string' ? input : String(input)).replace(/^\//, '')
     let value: unknown
-    if (path === 'generated/local.json') value = { schemaVersion: 1, bundleId: index.bundleId }
-    else if (path.startsWith(`generated/${index.bundleId}/`)) value = JSON.parse(readFileSync(join(root, path.slice(`generated/${index.bundleId}/`.length)), 'utf8'))
+    if (path === 'generated/local.json') value = { schemaVersion: 1, bundleId: selectedIndex.bundleId }
+    else if (path.startsWith(`generated/${selectedIndex.bundleId}/`)) value = JSON.parse(readFileSync(join(fileRoot, path.slice(`generated/${selectedIndex.bundleId}/`.length)), 'utf8'))
     else if (path.startsWith('demo/')) value = JSON.parse(readFileSync(join('public', path), 'utf8'))
     else return new Response('', { status: 404 })
     return new Response(JSON.stringify(mutate ? mutate(value, path) : value))
@@ -132,5 +134,32 @@ test('unreadable installed data has a useful recovery message and focuses its er
   vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>not library data</html>')))
   render(<Root mode="real" />)
   expect(await screen.findByRole('alert')).toHaveTextContent('unreadable data')
-  expect(screen.getByRole('heading', { name: 'Real-photo puzzles unavailable' })).toHaveFocus()
+  await waitFor(() => expect(screen.getByRole('heading', { name: 'Real-photo puzzles unavailable' })).toHaveFocus())
+})
+
+test('an enriched library reopens a legacy first completion and loads explanations independently', async () => {
+  vi.stubGlobal('crypto', webcrypto)
+  const enrichedRoot = 'tests/fixtures/prepared-bundle-v3'
+  const enrichedIndex = parseBundleIndex(JSON.parse(readFileSync(join(enrichedRoot, 'index.json'), 'utf8')))
+  const jsonFiles = files(undefined, enrichedRoot)
+  const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+    const url = String(input)
+    if (url.includes('/explanations/')) return new Response(new Uint8Array(readFileSync(join(enrichedRoot, url.split(`/${enrichedIndex.bundleId}/`)[1] ?? ''))))
+    return jsonFiles(input)
+  })
+  vi.stubGlobal('fetch', fetcher)
+  const old = await loadLocalLibrary(files())
+  const entry = (await old.repository.list())[0]
+  if (!entry) throw new Error('Missing entry')
+  const puzzle = await old.repository.load(entry.puzzleId, entry.revision)
+  const storage = new TestStorage()
+  const progress = createProgressRepository(() => storage)
+  await progress.complete(puzzle, puzzle.solution.pairs)
+  const before = await progress.load(puzzle)
+  const library = await loadLocalLibrary(fetcher)
+  render(<App repository={library.repository} dataInfo={library.info} progressRepository={progress} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Open Real puzzle 1' }))
+  expect(await screen.findByRole('heading', { name: 'Your result' })).toBeVisible()
+  expect(await screen.findAllByRole('list', { name: 'Top dimension contributions' })).toHaveLength(4)
+  expect(await progress.load(puzzle)).toEqual(before)
 })

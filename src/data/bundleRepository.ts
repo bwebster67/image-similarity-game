@@ -1,18 +1,23 @@
 import Ajv2020 from 'ajv/dist/2020.js'
 import indexSchema from '../../pipeline/matchbox_data/schemas/bundle-index-v2.schema.json'
+import enrichedIndexSchema from '../../pipeline/matchbox_data/schemas/bundle-index-v3.schema.json'
 import catalogSchema from '../../pipeline/matchbox_data/schemas/bundle-catalog-v2.schema.json'
 import { parsePuzzle } from './puzzleRepository'
 import type { PuzzleEntry, PuzzleRepository } from './puzzleRepository'
+import { parseExplanations, verifyExplanationHash } from './explanationRepository'
 
-export interface BundleIndex {
-  readonly schemaVersion: 2
+interface BundleIndexContent {
   readonly bundleId: string
   readonly catalogPath: 'catalog.json'
   readonly metricVersion: `dot-${string}`
   readonly datasetVersion: string
   readonly releaseProfile: 'local' | 'public'
-  readonly puzzles: readonly (PuzzleEntry & { readonly kind: 'practice'; readonly revision: 1 })[]
 }
+type PreparedEntry = PuzzleEntry & { readonly kind: 'practice'; readonly revision: 1 }
+export type BundleIndex = BundleIndexContent & (
+  | { readonly schemaVersion: 2; readonly puzzles: readonly PreparedEntry[] }
+  | { readonly schemaVersion: 3; readonly puzzles: readonly (PreparedEntry & { readonly explanationPath: string; readonly explanationSha256: string })[] }
+)
 export interface BundleCatalog {
   readonly schemaVersion: 2
   readonly bundleId: string
@@ -22,13 +27,15 @@ export interface BundleCatalog {
   }[]
 }
 const validateIndex = new Ajv2020({ allErrors: true }).compile<BundleIndex>(indexSchema)
+const validateEnrichedIndex = new Ajv2020({ allErrors: true }).compile<BundleIndex>(enrichedIndexSchema)
 const validateCatalog = new Ajv2020({ allErrors: true }).compile<BundleCatalog>(catalogSchema)
 
 export function parseBundleIndex(value: unknown): BundleIndex {
-  if (!validateIndex(value)) throw new Error('Malformed prepared bundle index.')
+  if (!validateIndex(value) && !validateEnrichedIndex(value)) throw new Error('Malformed prepared bundle index.')
   if (new Set(value.puzzles.map((entry) => entry.puzzleId)).size !== value.puzzles.length ||
       new Set(value.puzzles.map((entry) => entry.path)).size !== value.puzzles.length ||
       value.puzzles.some((entry) => entry.path !== `puzzles/${entry.puzzleId}.json`)) throw new Error('Duplicate/incorrect prepared puzzle identity or path.')
+  if (value.schemaVersion === 3 && value.puzzles.some((entry) => entry.explanationPath !== `explanations/${entry.puzzleId}.json`)) throw new Error('Incorrect explanation path.')
   return value
 }
 
@@ -62,6 +69,18 @@ export function createBundleRepository(basePath: string, fetchFile: typeof fetch
   }
   return {
     async list() { return (await index()).puzzles },
+    async loadExplanations(puzzle) {
+      const manifest = await index()
+      if (manifest.schemaVersion === 2) return null
+      const entry = manifest.puzzles.find((candidate) => candidate.puzzleId === puzzle.puzzleId && candidate.revision === puzzle.revision)
+      if (!entry) throw new Error('Unknown explanation puzzle identity.')
+      const response = await fetchFile(`${import.meta.env.BASE_URL}${basePath}${entry.explanationPath}`)
+      if (!response.ok) throw new Error('Pair explanations could not be loaded.')
+      const bytes = await response.arrayBuffer()
+      await verifyExplanationHash(bytes, entry.explanationSha256)
+      const value: unknown = JSON.parse(new TextDecoder().decode(bytes))
+      return parseExplanations(value, puzzle)
+    },
     async load(puzzleId, revision) {
       const manifest = await index()
       const entry = manifest.puzzles.find((candidate) => candidate.puzzleId === puzzleId && candidate.revision === revision)

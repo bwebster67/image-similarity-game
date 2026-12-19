@@ -30,7 +30,7 @@ def main() -> None:
     targets.add_argument("--catalog", type=Path)
     targets.add_argument("--generation", type=Path)
     targets.add_argument("--bundle", type=Path)
-    validator.add_argument("--source-catalog", type=Path, help="Required with --generation")
+    validator.add_argument("--source-catalog", type=Path, help="Required with --generation; recomputes explanations with --bundle")
     validator.add_argument("--release-profile", choices=["local", "public"], default="local")
     generator = commands.add_parser("generate", help="Create a new deterministic private candidate batch")
     generator.add_argument("--catalog", type=Path, required=True)
@@ -54,7 +54,7 @@ def main() -> None:
             if args.catalog:
                 catalog = validate_catalog(args.catalog, args.release_profile)
             elif args.bundle:
-                index = validate_bundle(args.bundle, args.release_profile)
+                index = validate_bundle(args.bundle, args.release_profile, args.source_catalog)
                 print(json.dumps({"bundleId": index["bundleId"], "puzzles": len(index["puzzles"]), "releaseProfile": index["releaseProfile"]}))
                 return
             else:
